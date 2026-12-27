@@ -59,6 +59,13 @@
       border-left: 3px solid var(--success);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
+    
+    .brush-verb { background: color-mix(in srgb, #2563eb 20%, transparent); border-color: color-mix(in srgb, #2563eb 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-bridge { background: color-mix(in srgb, #9333ea 20%, transparent); border-color: color-mix(in srgb, #9333ea 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-subj { background: color-mix(in srgb, #16a34a 20%, transparent); border-color: color-mix(in srgb, #16a34a 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-pattern { background: color-mix(in srgb, #d97706 22%, transparent); border-color: color-mix(in srgb, #d97706 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-noun { background: color-mix(in srgb, #dc2626 18%, transparent); border-color: color-mix(in srgb, #dc2626 55%, transparent); color: var(--foreground); font-weight: 600; }
+
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
@@ -74,7 +81,7 @@
             <span class="text-xs text-[var(--muted-foreground)]">Baseado no Minicurso de Observação Bíblica</span>
           </div>
           <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">Curso Prático de Observação Bíblica</h1>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Treine passo a passo a Regra de Ouro, a Lupa, o Binóculo, o Mapa e a conversão de interpretação em observação pura.</p>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Treine a Regra de Ouro, a Lupa, o Binóculo, o Mapa, a conversão de interpretação e pratique diretamente em todos os 66 livros da Bíblia.</p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <div class="text-right">
@@ -126,6 +133,7 @@
       { id: "m4", num: "4", title: "O Mapa", subtitle: "Parágrafos e Contexto" },
       { id: "m5", num: "5", title: "Despir a Teologia", subtitle: "Cirurgia Textual" },
       { id: "m6", num: "6", title: "Oficina Livre", subtitle: "Caderno + Detector" },
+      { id: "biblia", num: "B", title: "Bíblia Completa", subtitle: "66 Livros (AA)" },
     ];
 
     // MODULE 1: Observação vs Interpretação (8 cards)
@@ -679,8 +687,23 @@
           passageId: "rm6_23",
           customRef: "",
           customText: "",
+          customAraUrl: "",
           goal: 15,
-          notes: [] // { id, passageRef, section, domain, text }
+          notes: [] // { id, passageId, passageKey, section, domain, text }
+        },
+        bible: {
+          testament: "ALL",
+          abbrev: "sl",
+          chapter: 1,
+          selStart: 1,
+          selEnd: 3,
+          subview: "read",
+          searchQuery: "",
+          lupaBrush: "verb",
+          lupaTags: {},
+          lupaUseCustom: false,
+          lupaCustomText: "",
+          mapChecks: {}
         }
       };
     }
@@ -693,7 +716,8 @@
         return {
           ...defaultState(),
           ...parsed,
-          workshop: { ...defaultState().workshop, ...(parsed.workshop || {}) }
+          workshop: { ...defaultState().workshop, ...(parsed.workshop || {}) },
+          bible: { ...defaultState().bible, ...(parsed.bible || {}) }
         };
       } catch (e) {
         return defaultState();
@@ -752,6 +776,7 @@
         m4: { done: m4Done, total: M4_QUESTIONS.length, complete: m4Done === M4_QUESTIONS.length },
         m5: { done: m5Done, total: M5_CASES.length, complete: m5Done === M5_CASES.length },
         m6: { done: state.workshop.notes.length, total: state.workshop.goal, complete: state.workshop.notes.length >= 3 },
+        biblia: { done: 0, total: 66, complete: false },
         totalExercises,
         doneExercises,
         pct: Math.round((doneExercises / totalExercises) * 100),
@@ -1462,7 +1487,8 @@
       const wp = state.workshop;
       const selectedPassage = WORKSHOP_PASSAGES.find(p => p.id === wp.passageId) || WORKSHOP_PASSAGES[0];
       const activeRef = wp.passageId === "custom" ? (wp.customRef || "Passagem personalizada") : selectedPassage.ref;
-      const activeNotes = wp.notes.filter(n => n.passageId === wp.passageId);
+      const activePassageKey = wp.passageId === "custom" ? ("custom:" + (wp.customRef || "").trim().toLowerCase()) : wp.passageId;
+      const activeNotes = wp.notes.filter(n => (n.passageKey || n.passageId) === activePassageKey);
 
       // Rubric 4-domain coverage counter
       const domains = ["Gramática", "Sintaxe", "Semântica", "Contexto"];
@@ -1501,11 +1527,28 @@
           </div>
 
           ${wp.passageId === "custom" ? `
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input id="wp-custom-ref" type="text" value="${escapeHtml(wp.customRef)}" placeholder="Referência (ex.: Josué 1:8)"
-                class="px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
-              <input id="wp-custom-text" type="text" value="${escapeHtml(wp.customText)}" placeholder="Cole aqui o texto bíblico..."
-                class="sm:col-span-2 px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            <div class="space-y-2.5">
+              ${wp.customText ? `
+                <div class="rounded-xl border border-tint-primary tint-primary p-4 space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--primary)]">${escapeHtml(wp.customRef || "Passagem escolhida")}</span>
+                    <div class="flex items-center gap-2">
+                      ${wp.customAraUrl ? `<a href="${escapeHtml(wp.customAraUrl)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[var(--primary)] underline">Conferir na ARA ↗</a>` : ""}
+                      <button type="button" data-goto="biblia" class="text-xs font-semibold px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]">Escolher outro trecho na Bíblia</button>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base font-medium text-[var(--foreground)] leading-relaxed">${escapeHtml(wp.customText)}</p>
+                </div>
+              ` : ""}
+              <details ${wp.customText ? "" : "open"} class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+                <summary class="text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer">Editar referência ou colar texto exato da ARA manualmente</summary>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2.5">
+                  <input id="wp-custom-ref" type="text" value="${escapeHtml(wp.customRef)}" placeholder="Referência (ex.: Romanos 8:1-4)"
+                    class="px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+                  <textarea id="wp-custom-text" rows="2" placeholder="Cole aqui o texto bíblico (ex.: da ARA)..."
+                    class="sm:col-span-2 px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">${escapeHtml(wp.customText)}</textarea>
+                </div>
+              </details>
             </div>
           ` : `
             <div class="rounded-xl border border-tint-primary tint-primary p-4 space-y-1">
@@ -1702,9 +1745,13 @@
         if (!text) return;
         const section = document.getElementById("wp-section").value;
         const domain = document.getElementById("wp-domain").value;
+        const activeKey = state.workshop.passageId === "custom"
+          ? ("custom:" + (state.workshop.customRef || "").trim().toLowerCase())
+          : state.workshop.passageId;
         state.workshop.notes.push({
           id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           passageId: state.workshop.passageId,
+          passageKey: activeKey,
           section,
           domain,
           text
@@ -1726,7 +1773,8 @@
         const wp = state.workshop;
         const pObj = WORKSHOP_PASSAGES.find(p => p.id === wp.passageId);
         const ref = wp.passageId === "custom" ? (wp.customRef || "Texto Bíblico") : pObj.ref;
-        const notes = wp.notes.filter(n => n.passageId === wp.passageId);
+        const activeKey = wp.passageId === "custom" ? ("custom:" + (wp.customRef || "").trim().toLowerCase()) : wp.passageId;
+        const notes = wp.notes.filter(n => (n.passageKey || n.passageId) === activeKey);
         const fb = document.getElementById("copy-feedback");
         if (notes.length === 0) {
           fb.textContent = "Escreva pelo menos 1 observação antes de copiar.";
@@ -1933,6 +1981,628 @@
       `;
     }
 
+
+    // =========================================================================
+    // MODULE 7: BÍBLIA COMPLETA (ALMEIDA AA · 66 LIVROS) + LUPA LIVRE + MAPA
+    // =========================================================================
+
+    let bibleIndex = null;
+    let bibleIndexLoading = false;
+    let bibleIndexError = null;
+    const bibleBookCache = {};
+    let bibleBookLoading = null;
+
+    const LUPA_BRUSHES = [
+      { id: "verb", label: "Verbos", cls: "brush-verb", desc: "Ações, tempos e modos" },
+      { id: "bridge", label: "Pontes", cls: "brush-bridge", desc: "Conjunções e preposições" },
+      { id: "subj", label: "Sujeito / Pron.", cls: "brush-subj", desc: "Quem faz e posse" },
+      { id: "pattern", label: "Rep./Contraste", cls: "brush-pattern", desc: "Padrões do Binóculo" },
+      { id: "noun", label: "Substantivos", cls: "brush-noun", desc: "Termos-chave e semântica" },
+      { id: "erase", label: "Borracha", cls: "", desc: "Limpar marcação" }
+    ];
+
+    function normalizeSearch(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    async function ensureBibleData() {
+      if (!bibleIndex && !bibleIndexLoading) {
+        bibleIndexLoading = true;
+        bibleIndexError = null;
+        try {
+          const resp = await fetch("./biblia/index.json");
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          bibleIndex = await resp.json();
+        } catch (err) {
+          bibleIndexError = "Não foi possível carregar o índice da Bíblia (" + err.message + ").";
+        } finally {
+          bibleIndexLoading = false;
+        }
+      }
+      if (bibleIndex && !bibleBookCache[state.bible.abbrev] && bibleBookLoading !== state.bible.abbrev) {
+        const ab = state.bible.abbrev;
+        bibleBookLoading = ab;
+        try {
+          const resp = await fetch(`./biblia/${ab}.json`);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          bibleBookCache[ab] = await resp.json();
+        } catch (err) {
+          bibleIndexError = "Não foi possível carregar o livro (" + err.message + ").";
+        } finally {
+          bibleBookLoading = null;
+        }
+      }
+      if (state.activeModule === "biblia") render();
+    }
+
+    function getSelectedBibleSummary(book) {
+      const b = state.bible;
+      const chapIdx = Math.max(0, Math.min(b.chapter - 1, book.chapters.length - 1));
+      const verses = book.chapters[chapIdx] || [];
+      if (!b.selStart) return null;
+      const start = Math.max(1, Math.min(b.selStart, verses.length));
+      const end = Math.max(start, Math.min(b.selEnd || start, verses.length));
+      const slice = [];
+      for (let v = start; v <= end; v++) {
+        slice.push({ num: v, text: verses[v - 1] });
+      }
+      const refRange = start === end ? `${book.name} ${chapIdx + 1}:${start}` : `${book.name} ${chapIdx + 1}:${start}–${end}`;
+      const plainText = slice.length === 1
+        ? slice[0].text
+        : slice.map(x => `${x.num} ${x.text}`).join(" ");
+      const araUrl = `https://www.bible.com/pt/bible/1608/${book.usfm}.${chapIdx + 1}.ARA`;
+      return { start, end, chapNum: chapIdx + 1, verses: slice, refRange, plainText, araUrl, allChapterVerses: verses };
+    }
+
+    function renderBibleModule() {
+      const b = state.bible;
+
+      if (bibleIndexError) {
+        return `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+            <div class="text-sm font-bold text-[var(--error)]">Erro ao carregar a Bíblia Completa</div>
+            <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(bibleIndexError)}</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Nota: a Bíblia completa funciona diretamente pelo link público (GitHub Pages). Se você abriu o arquivo HTML solto sem a pasta <code>biblia/</code>, use o link online.</p>
+            <button id="btn-retry-bible" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Tentar novamente</button>
+          </section>
+        `;
+      }
+
+      if (!bibleIndex || !bibleBookCache[b.abbrev]) {
+        setTimeout(ensureBibleData, 10);
+        return `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2">
+            <div class="text-sm font-semibold text-[var(--foreground)]">Carregando Bíblia Completa (Almeida AA)...</div>
+            <p class="text-xs text-[var(--muted-foreground)]">66 livros · 1.189 capítulos prontos para observação bíblica.</p>
+          </section>
+        `;
+      }
+
+      const book = bibleBookCache[b.abbrev];
+      const filteredBooks = bibleIndex.filter(x => b.testament === "ALL" || x.testament === b.testament);
+      const chapCount = book.chapters.length;
+      const chapNum = Math.max(1, Math.min(b.chapter, chapCount));
+      const verses = book.chapters[chapNum - 1] || [];
+      const araChapterUrl = `https://www.bible.com/pt/bible/1608/${book.usfm}.${chapNum}.ARA`;
+      const sel = getSelectedBibleSummary(book);
+
+      // Search inside current book
+      const qNorm = normalizeSearch(b.searchQuery.trim());
+      let searchHits = [];
+      if (qNorm.length >= 3) {
+        for (let ci = 0; ci < book.chapters.length; ci++) {
+          const ch = book.chapters[ci];
+          for (let vi = 0; vi < ch.length; vi++) {
+            if (normalizeSearch(ch[vi]).includes(qNorm)) {
+              searchHits.push({ chap: ci + 1, verse: vi + 1, text: ch[vi] });
+              if (searchHits.length >= 25) break;
+            }
+          }
+          if (searchHits.length >= 25) break;
+        }
+      }
+
+      // Build Lupa Livre view if active
+      let subviewHtml = "";
+      if (b.subview === "lupa" && sel) {
+        const lupaSourceText = (b.lupaUseCustom && b.lupaCustomText.trim()) ? b.lupaCustomText.trim() : sel.plainText;
+        const tokens = lupaSourceText.split(/\s+/).filter(Boolean);
+        const tagKey = `${b.abbrev}_${chapNum}_${sel.start}_${sel.end}_${b.lupaUseCustom ? "custom" : "aa"}`;
+        const tags = b.lupaTags[tagKey] || {};
+
+        const grouped = {};
+        LUPA_BRUSHES.filter(br => br.id !== "erase").forEach(br => { grouped[br.id] = []; });
+        tokens.forEach((w, idx) => {
+          const bid = tags[idx];
+          if (bid && grouped[bid]) grouped[bid].push(w);
+        });
+
+        subviewHtml = `
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-[var(--primary)]">LUPA LIVRE · MARCADOR DE PALAVRAS</span>
+                <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(sel.refRange)} ${b.lupaUseCustom ? "(Texto colado / ARA)" : "(Almeida AA)"}</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btn-lupa-toggle-custom" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+                  ${b.lupaUseCustom ? "Usar texto AA do livro" : "Colar versão ARA aqui"}
+                </button>
+                <button type="button" id="btn-lupa-clear" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                  Limpar cores
+                </button>
+              </div>
+            </div>
+
+            ${b.lupaUseCustom ? `
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-[var(--muted-foreground)]">Cole o texto da ARA (ou outra tradução) para desmontar na Lupa:</label>
+                <textarea id="lupa-custom-input" rows="3" placeholder="Cole aqui os versículos da ARA..." class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">${escapeHtml(b.lupaCustomText)}</textarea>
+              </div>
+            ` : ""}
+
+            <!-- Brush Palette -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">1. Escolha uma cor (lente) e toque nas palavras abaixo:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${LUPA_BRUSHES.map(br => {
+                  const active = b.lupaBrush === br.id;
+                  return `
+                    <button type="button" data-brush="${br.id}"
+                      class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${br.cls} ${
+                        active ? "ring-2 ring-[var(--primary)] border-[var(--primary)]" : "border-[var(--border)] opacity-80 hover:opacity-100"
+                      }">
+                      ${br.label}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Interactive Word Grid -->
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-wrap gap-1.5 leading-loose">
+              ${tokens.map((w, idx) => {
+                const bid = tags[idx];
+                const bObj = LUPA_BRUSHES.find(x => x.id === bid);
+                const cls = bObj ? bObj.cls : "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]";
+                return `<button type="button" data-lupa-free-idx="${idx}" data-lupa-key="${escapeHtml(tagKey)}" class="word-token px-2.5 py-1 rounded-lg text-sm border cursor-pointer ${cls}">${escapeHtml(w)}</button>`;
+              }).join("")}
+            </div>
+
+            <!-- Summary of Marked Words -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${LUPA_BRUSHES.filter(br => br.id !== "erase").map(br => {
+                const words = grouped[br.id];
+                return `
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded ${br.cls}">${br.label}</span>
+                      <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${words.length}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)]">${words.length ? escapeHtml(words.join(" · ")) : br.desc}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" data-bible-subview="read" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">← Voltar ao capítulo</button>
+              <button type="button" id="btn-send-workshop" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Escrever observações na Oficina Livre →</button>
+            </div>
+          </section>
+        `;
+      } else if (b.subview === "mapa" && sel) {
+        const ctxStart = Math.max(1, sel.start - 3);
+        const ctxEnd = Math.min(verses.length, sel.end + 3);
+        const ctxList = [];
+        for (let v = ctxStart; v <= ctxEnd; v++) {
+          ctxList.push({ num: v, text: verses[v - 1], selected: v >= sel.start && v <= sel.end });
+        }
+        const journalistList = [
+          ["q1", "Quem está falando e com quem?"],
+          ["q2", "O que aconteceu logo antes dos versículos marcados?"],
+          ["q3", "O que acontece logo depois?"],
+          ["q4", "Onde estão fisicamente ou em que momento?"],
+          ["q5", "Que palavra-chave liga este trecho ao resto do capítulo?"]
+        ];
+
+        subviewHtml = `
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-[var(--primary)]">MAPA · VIZINHANÇA DO TEXTO</span>
+                  <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(sel.refRange)} (contexto: vv. ${ctxStart}–${ctxEnd})</h3>
+                </div>
+                <a href="${escapeHtml(sel.araUrl)}" target="_blank" rel="noopener" class="text-xs font-semibold text-[var(--primary)] underline">Conferir na ARA ↗</a>
+              </div>
+              <div class="space-y-1.5 text-sm leading-relaxed">
+                ${ctxList.map(item => `
+                  <p class="${item.selected ? 'verse-highlight px-3 py-2 rounded-r-lg font-medium text-[var(--foreground)]' : 'px-2.5 py-1.5 text-[var(--muted-foreground)]'}">
+                    <strong class="text-[var(--primary)] mr-1.5">${item.num}</strong>${escapeHtml(item.text)}
+                  </p>
+                `).join("")}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <button type="button" data-bible-subview="read" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">← Voltar ao capítulo</button>
+                <button type="button" id="btn-send-workshop" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Levar para a Oficina Livre →</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+              <div class="text-xs font-bold text-[var(--primary)]">CHECKLIST DO JORNALISTA (MÓDULO 4)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Leia os versículos em cinza acima e abaixo do seu trecho e marque cada pergunta que você já observou:</p>
+              <div class="space-y-2">
+                ${journalistList.map(([qid, label]) => {
+                  const ckKey = `${b.abbrev}_${chapNum}_${qid}`;
+                  const checked = !!b.mapChecks[ckKey];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer text-xs sm:text-sm">
+                      <input type="checkbox" data-map-check="${escapeHtml(ckKey)}" ${checked ? "checked" : ""} class="mt-0.5 accent-[var(--primary)]" />
+                      <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${label}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        // Default: Chapter Reader with Tap-to-Select Verse Range
+        subviewHtml = `
+          ${sel ? `
+            <section class="bg-[var(--card)] border border-tint-primary rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-2 z-10 shadow-sm">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(sel.refRange)} (Almeida AA)</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${sel.verses.length} ${sel.verses.length === 1 ? "versículo selecionado" : "versículos selecionados"} · toque noutro versículo para ajustar o trecho</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-bible-subview="lupa" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90">Abrir na Lupa</button>
+                <button type="button" data-bible-subview="mapa" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]">Ver Mapa</button>
+                <button type="button" id="btn-send-workshop" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Oficina Livre →</button>
+                <button type="button" id="btn-clear-sel" class="px-2.5 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="Limpar seleção">✕</button>
+              </div>
+            </section>
+          ` : `
+            <div class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs text-[var(--muted-foreground)]">
+              Toque em qualquer versículo abaixo para selecioná-lo. Toque num segundo versículo para selecionar um trecho (ex.: <strong>vv. 1–3</strong>) e enviar para a <strong>Lupa</strong>, o <strong>Mapa</strong> ou a <strong>Oficina Livre</strong>.
+            </div>
+          `}
+
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)]">${escapeHtml(book.name)} ${chapNum}</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Almeida Revisada (AA) · ${verses.length} versículos</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="${escapeHtml(araChapterUrl)}" target="_blank" rel="noopener"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">
+                  Conferir na ARA ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              ${verses.map((vText, idx) => {
+                const vNum = idx + 1;
+                const isSelected = sel && vNum >= sel.start && vNum <= sel.end;
+                return `
+                  <button type="button" data-verse-num="${vNum}"
+                    class="w-full text-left px-3 py-2 rounded-lg text-sm leading-relaxed transition cursor-pointer ${
+                      isSelected
+                        ? "verse-highlight text-[var(--foreground)] font-medium"
+                        : "hover:bg-[var(--secondary)] text-[var(--foreground)]"
+                    }">
+                    <span class="text-xs font-bold text-[var(--primary)] mr-2 tabular-nums">${vNum}</span>${escapeHtml(vText)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+              <button type="button" id="btn-prev-chap" ${chapNum <= 1 ? "disabled" : ""}
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">
+                ← Capítulo anterior
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Cap. ${chapNum} de ${chapCount}</span>
+              <button type="button" id="btn-next-chap" ${chapNum >= chapCount ? "disabled" : ""}
+                class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">
+                Próximo capítulo →
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <!-- Bible Navigator Bar -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold text-[var(--primary)]">BÍBLIA COMPLETA · ALMEIDA REVISADA (AA)</span>
+              <h2 class="text-lg font-bold text-[var(--foreground)]">66 Livros prontos para praticar Observação Bíblica</h2>
+            </div>
+            <div class="flex items-center gap-1 text-xs">
+              ${[["ALL", "Todos (66)"], ["AT", "Antigo (39)"], ["NT", "Novo (27)"]].map(([code, lbl]) => `
+                <button type="button" data-testament="${code}"
+                  class="px-2.5 py-1.5 rounded-lg font-semibold border transition ${
+                    b.testament === code
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                      : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  }">
+                  ${lbl}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label for="bible-book-sel" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Livro</label>
+              <select id="bible-book-sel" class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                ${filteredBooks.map(bk => `<option value="${bk.abbrev}" ${bk.abbrev === b.abbrev ? "selected" : ""}>${escapeHtml(bk.name)} (${bk.chapters.length} caps.)</option>`).join("")}
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="bible-chap-sel" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Capítulo</label>
+              <select id="bible-chap-sel" class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                ${Array.from({ length: chapCount }, (_, i) => i + 1).map(c => `<option value="${c}" ${c === chapNum ? "selected" : ""}>Capítulo ${c}</option>`).join("")}
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="bible-search-input" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Buscar palavra em ${escapeHtml(book.name)}</label>
+              <input id="bible-search-input" type="search" value="${escapeHtml(b.searchQuery)}" placeholder="Ex.: caminho, lei, fé..."
+                class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+            </div>
+          </div>
+
+          ${qNorm.length >= 3 ? `
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2 max-h-60 overflow-y-auto">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">${searchHits.length === 0 ? "Nenhum versículo encontrado neste livro." : `${searchHits.length}${searchHits.length === 25 ? "+" : ""} ocorrências em ${escapeHtml(book.name)}:`}</div>
+              ${searchHits.map(h => `
+                <button type="button" data-jump-chap="${h.chap}" data-jump-verse="${h.verse}"
+                  class="w-full text-left p-2 rounded-md hover:bg-[var(--secondary)] text-xs text-[var(--foreground)] transition">
+                  <strong class="text-[var(--primary)]">${escapeHtml(book.name)} ${h.chap}:${h.verse}</strong> — ${escapeHtml(h.text)}
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+        </section>
+
+        ${subviewHtml}
+      `;
+    }
+
+    function bindBibleModule() {
+      const retryBtn = document.getElementById("btn-retry-bible");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          bibleIndexError = null;
+          ensureBibleData();
+        });
+        return;
+      }
+      if (!bibleIndex || !bibleBookCache[state.bible.abbrev]) return;
+
+      const book = bibleBookCache[state.bible.abbrev];
+
+      document.querySelectorAll("button[data-testament]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.bible.testament = btn.dataset.testament;
+          const matching = bibleIndex.filter(x => state.bible.testament === "ALL" || x.testament === state.bible.testament);
+          if (!matching.some(x => x.abbrev === state.bible.abbrev) && matching.length > 0) {
+            state.bible.abbrev = matching[0].abbrev;
+            state.bible.chapter = 1;
+            state.bible.selStart = 1;
+            state.bible.selEnd = 1;
+            state.bible.subview = "read";
+          }
+          saveState();
+          render();
+        });
+      });
+
+      const bookSel = document.getElementById("bible-book-sel");
+      if (bookSel) {
+        bookSel.addEventListener("change", () => {
+          state.bible.abbrev = bookSel.value;
+          state.bible.chapter = 1;
+          state.bible.selStart = 1;
+          state.bible.selEnd = 1;
+          state.bible.subview = "read";
+          state.bible.searchQuery = "";
+          saveState();
+          render();
+        });
+      }
+
+      const chapSel = document.getElementById("bible-chap-sel");
+      if (chapSel) {
+        chapSel.addEventListener("change", () => {
+          state.bible.chapter = Number(chapSel.value);
+          state.bible.selStart = null;
+          state.bible.selEnd = null;
+          state.bible.subview = "read";
+          saveState();
+          render();
+        });
+      }
+
+      const searchIn = document.getElementById("bible-search-input");
+      if (searchIn) {
+        searchIn.addEventListener("input", () => {
+          const pos = searchIn.selectionStart;
+          state.bible.searchQuery = searchIn.value;
+          saveState();
+          render();
+          const refreshed = document.getElementById("bible-search-input");
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
+        });
+      }
+
+      document.querySelectorAll("button[data-jump-chap]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.bible.chapter = Number(btn.dataset.jumpChap);
+          const v = Number(btn.dataset.jumpVerse);
+          state.bible.selStart = v;
+          state.bible.selEnd = v;
+          state.bible.subview = "read";
+          state.bible.searchQuery = "";
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("button[data-verse-num]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const v = Number(btn.dataset.verseNum);
+          const b = state.bible;
+          if (!b.selStart || (b.selStart && b.selEnd && b.selStart !== b.selEnd)) {
+            b.selStart = v;
+            b.selEnd = v;
+          } else if (b.selStart === v) {
+            b.selStart = null;
+            b.selEnd = null;
+          } else {
+            b.selStart = Math.min(b.selStart, v);
+            b.selEnd = Math.max(b.selEnd, v);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      const clearBtn = document.getElementById("btn-clear-sel");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          state.bible.selStart = null;
+          state.bible.selEnd = null;
+          saveState();
+          render();
+        });
+      }
+
+      const prevBtn = document.getElementById("btn-prev-chap");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          if (state.bible.chapter > 1) {
+            state.bible.chapter--;
+            state.bible.selStart = null;
+            state.bible.selEnd = null;
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById("btn-next-chap");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (state.bible.chapter < book.chapters.length) {
+            state.bible.chapter++;
+            state.bible.selStart = null;
+            state.bible.selEnd = null;
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
+
+      document.querySelectorAll("button[data-bible-subview]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.bible.subview = btn.dataset.bibleSubview;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Lupa Livre events
+      document.querySelectorAll("button[data-brush]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.bible.lupaBrush = btn.dataset.brush;
+          saveState();
+          render();
+        });
+      });
+
+      document.querySelectorAll("button[data-lupa-free-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = btn.dataset.lupaFreeIdx;
+          const key = btn.dataset.lupaKey;
+          if (!state.bible.lupaTags[key]) state.bible.lupaTags[key] = {};
+          if (state.bible.lupaBrush === "erase" || state.bible.lupaTags[key][idx] === state.bible.lupaBrush) {
+            delete state.bible.lupaTags[key][idx];
+          } else {
+            state.bible.lupaTags[key][idx] = state.bible.lupaBrush;
+          }
+          saveState();
+          render();
+        });
+      });
+
+      const toggleCustomLupa = document.getElementById("btn-lupa-toggle-custom");
+      if (toggleCustomLupa) {
+        toggleCustomLupa.addEventListener("click", () => {
+          state.bible.lupaUseCustom = !state.bible.lupaUseCustom;
+          saveState();
+          render();
+        });
+      }
+
+      const lupaCustomInput = document.getElementById("lupa-custom-input");
+      if (lupaCustomInput) {
+        lupaCustomInput.addEventListener("input", () => {
+          state.bible.lupaCustomText = lupaCustomInput.value;
+          saveState();
+        });
+        lupaCustomInput.addEventListener("change", () => render());
+      }
+
+      const lupaClearBtn = document.getElementById("btn-lupa-clear");
+      if (lupaClearBtn) {
+        lupaClearBtn.addEventListener("click", () => {
+          const sel = getSelectedBibleSummary(book);
+          if (sel) {
+            const key = `${state.bible.abbrev}_${sel.chapNum}_${sel.start}_${sel.end}_${state.bible.lupaUseCustom ? "custom" : "aa"}`;
+            delete state.bible.lupaTags[key];
+            saveState();
+            render();
+          }
+        });
+      }
+
+      // Map checkboxes
+      document.querySelectorAll("input[data-map-check]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.bible.mapChecks[cb.dataset.mapCheck] = cb.checked;
+          saveState();
+          render();
+        });
+      });
+
+      // Send selected passage straight to Oficina Livre (Module 6)
+      const sendBtn = document.getElementById("btn-send-workshop");
+      if (sendBtn) {
+        sendBtn.addEventListener("click", () => {
+          const sel = getSelectedBibleSummary(book);
+          if (!sel) return;
+          const useCustom = state.bible.subview === "lupa" && state.bible.lupaUseCustom && state.bible.lupaCustomText.trim();
+          state.workshop.passageId = "custom";
+          state.workshop.customRef = sel.refRange + (useCustom ? " (ARA)" : " (AA)");
+          state.workshop.customText = useCustom ? state.bible.lupaCustomText.trim() : sel.plainText;
+          state.workshop.customAraUrl = sel.araUrl;
+          state.activeModule = "m6";
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    }
+
     function render() {
       updateHeader();
       const container = document.getElementById("module-container");
@@ -1960,6 +2630,10 @@
         case "m6":
           container.innerHTML = renderModule6();
           bindModule6();
+          break;
+        case "biblia":
+          container.innerHTML = renderBibleModule();
+          bindBibleModule();
           break;
       }
 
