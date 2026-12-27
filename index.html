@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Curso Prático de Observação Bíblica — Berea</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./questoes.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -37,7 +38,6 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
-
     .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent); }
     .tint-success { background: color-mix(in srgb, var(--success) 14%, transparent); }
     .tint-warning { background: color-mix(in srgb, var(--warning) 15%, transparent); }
@@ -46,26 +46,16 @@
     .border-tint-success { border-color: color-mix(in srgb, var(--success) 45%, transparent); }
     .border-tint-warning { border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
     .border-tint-error   { border-color: color-mix(in srgb, var(--error) 45%, transparent); }
-    .word-token {
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .word-token:hover { transform: translateY(-1px); }
-    .verse-highlight {
-      background: color-mix(in srgb, var(--primary) 14%, transparent);
-      border-left: 3px solid var(--primary);
-    }
-    .verse-evidence {
-      background: color-mix(in srgb, var(--success) 16%, transparent);
-      border-left: 3px solid var(--success);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    
-    .brush-verb { background: color-mix(in srgb, #2563eb 20%, transparent); border-color: color-mix(in srgb, #2563eb 55%, transparent); color: var(--foreground); font-weight: 600; }
-    .brush-bridge { background: color-mix(in srgb, #9333ea 20%, transparent); border-color: color-mix(in srgb, #9333ea 55%, transparent); color: var(--foreground); font-weight: 600; }
-    .brush-subj { background: color-mix(in srgb, #16a34a 20%, transparent); border-color: color-mix(in srgb, #16a34a 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-verb    { background: color-mix(in srgb, #2563eb 20%, transparent); border-color: color-mix(in srgb, #2563eb 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-bridge  { background: color-mix(in srgb, #9333ea 20%, transparent); border-color: color-mix(in srgb, #9333ea 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .brush-subj    { background: color-mix(in srgb, #16a34a 20%, transparent); border-color: color-mix(in srgb, #16a34a 55%, transparent); color: var(--foreground); font-weight: 600; }
     .brush-pattern { background: color-mix(in srgb, #d97706 22%, transparent); border-color: color-mix(in srgb, #d97706 55%, transparent); color: var(--foreground); font-weight: 600; }
-    .brush-noun { background: color-mix(in srgb, #dc2626 18%, transparent); border-color: color-mix(in srgb, #dc2626 55%, transparent); color: var(--foreground); font-weight: 600; }
-
+    .brush-noun    { background: color-mix(in srgb, #dc2626 18%, transparent); border-color: color-mix(in srgb, #dc2626 55%, transparent); color: var(--foreground); font-weight: 600; }
+    .word-token { transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .word-token:hover { transform: translateY(-1px); }
+    .verse-highlight { background: color-mix(in srgb, var(--primary) 14%, transparent); border-left: 3px solid var(--primary); }
+    .verse-evidence  { background: color-mix(in srgb, var(--success) 16%, transparent); border-left: 3px solid var(--success); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
@@ -78,14 +68,14 @@
         <div class="min-w-0 space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full tint-primary text-[var(--primary)]">Hermenêutica 1 · Berea</span>
-            <span class="text-xs text-[var(--muted-foreground)]">Baseado no Minicurso de Observação Bíblica</span>
+            <span class="text-xs text-[var(--muted-foreground)]">107+ exercícios em rodadas + Lupa Infinita + Bíblia 66 livros</span>
           </div>
           <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">Curso Prático de Observação Bíblica</h1>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Treine a Regra de Ouro, a Lupa, o Binóculo, o Mapa, a conversão de interpretação e pratique diretamente em todos os 66 livros da Bíblia.</p>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Treine a Regra de Ouro, a Lupa, o Binóculo, o Mapa, a Cirurgia Textual e pratique diretamente nos 66 livros da Bíblia.</p>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="text-right">
-            <div class="text-xs text-[var(--muted-foreground)]">Progresso Geral</div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="text-right mr-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Banco Dominado</div>
             <div id="global-progress-text" class="text-base font-bold tabular-nums text-[var(--foreground)]">0%</div>
           </div>
           <button id="btn-theme" type="button" title="Alternar tema claro/escuro" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition">
@@ -103,8 +93,8 @@
           <div id="global-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-          <span id="stat-exercises">0 de 34 exercícios resolvidos</span>
-          <span id="stat-accuracy">Precisão: —</span>
+          <span id="stat-exercises">0 de 107 exercícios resolvidos</span>
+          <span id="stat-infinite">Lupa Infinita: 0 resolvidos</span>
           <span id="stat-workshop">Oficina: 0 observações escritas</span>
         </div>
       </div>
@@ -121,260 +111,28 @@
 
   <script>
     // =========================================================================
-    // COURSE DATA (100% grounded in Minicurso_de_Observação_Bíblica.pdf + ARA)
+    // COURSE CONFIG & DATA REFERENCES (loaded from ./questoes.js)
     // =========================================================================
+    const BANK = window.BEREA_BANK;
+    const M1_CARDS = BANK.M1_CARDS;
+    const M2_LUPA_PASSAGES = BANK.M2_LUPA_PASSAGES;
+    const M2_QUIZ = BANK.M2_QUIZ;
+    const M3_ITEMS = BANK.M3_ITEMS;
+    const M4_CASES = BANK.M4_CASES;
+    const M5_CASES = BANK.M5_CASES;
 
-    const STORAGE_KEY = "berea_curso_observacao_v1";
+    const STORAGE_KEY = "berea_curso_observacao_v2";
 
     const MODULES = [
       { id: "m1", num: "1", title: "Regra de Ouro", subtitle: "Ver vs. Explicar" },
-      { id: "m2", num: "2", title: "A Lupa", subtitle: "Palavras e Frases" },
+      { id: "m2", num: "2", title: "A Lupa", subtitle: "Palavras + Infinita" },
       { id: "m3", num: "3", title: "O Binóculo", subtitle: "Padrões no Texto" },
-      { id: "m4", num: "4", title: "O Mapa", subtitle: "Parágrafos e Contexto" },
+      { id: "m4", num: "4", title: "O Mapa", subtitle: "3 Estudos de Caso" },
       { id: "m5", num: "5", title: "Despir a Teologia", subtitle: "Cirurgia Textual" },
       { id: "m6", num: "6", title: "Oficina Livre", subtitle: "Caderno + Detector" },
       { id: "biblia", num: "B", title: "Bíblia Completa", subtitle: "66 Livros (AA)" },
     ];
 
-    // MODULE 1: Observação vs Interpretação (8 cards)
-    const M1_CARDS = [
-      {
-        id: "m1_1",
-        ref: "Atos 1:8",
-        verse: "mas recebereis poder, ao descer sobre vós o Espírito Santo, e sereis minhas testemunhas...",
-        statement: "O verbo 'recebereis' está no futuro do presente e na segunda pessoa do plural.",
-        answer: "obs",
-        explanation: "Qualquer leitor — crente ou ateu — consegue verificar a conjugação verbal no texto. Não há conclusão teológica, apenas fato gramatical."
-      },
-      {
-        id: "m1_2",
-        ref: "Atos 1:8",
-        verse: "...e sereis minhas testemunhas tanto em Jerusalém como em toda a Judeia e Samaria e até aos confins da terra.",
-        statement: "Jesus promete capacitar todos os cristãos de hoje para evangelizar o mundo inteiro.",
-        answer: "int",
-        explanation: "Isso já é interpretação e aplicação! O versículo não diz 'os cristãos de hoje' — no texto, Jesus fala a um grupo específico ('vós', os apóstolos)."
-      },
-      {
-        id: "m1_3",
-        ref: "Salmo 1:1",
-        verse: "Bem-aventurado o homem que não anda no conselho dos ímpios, não se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores.",
-        statement: "O substantivo 'homem' aparece no singular, enquanto 'ímpios', 'pecadores' e 'escarnecedores' aparecem no plural.",
-        answer: "obs",
-        explanation: "Observação pura de gramática (singular vs. plural). Está literalmente escrito no papel, sem adicionar significado externo."
-      },
-      {
-        id: "m1_4",
-        ref: "Romanos 6:23",
-        verse: "porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor.",
-        statement: "Esse versículo ensina que devemos abandonar o pecado porque Deus quer nos salvar.",
-        answer: "int",
-        explanation: "Repare nas palavras-armadilha do Minicurso: 'ensina que', 'devemos' e 'porque Deus quer'. Além disso, não há nenhuma ordem (imperativo) no versículo."
-      },
-      {
-        id: "m1_5",
-        ref: "Filipenses 4:6",
-        verse: "Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições...",
-        statement: "O versículo abre com uma frase negativa usando um verbo no modo imperativo ('Não andeis') dirigido a mais de uma pessoa ('vossas').",
-        answer: "obs",
-        explanation: "Observação pura! Aponta diretamente para a negação, o modo verbal (imperativo) e o plural indicado pelo pronome 'vossas'."
-      },
-      {
-        id: "m1_6",
-        ref: "Salmo 23:1",
-        verse: "O SENHOR é o meu pastor; nada me faltará.",
-        statement: "Essa frase significa que quem segue a Deus nunca passará por dificuldades financeiras.",
-        answer: "int",
-        explanation: "Palavra-armadilha 'significa que'! O texto não menciona dinheiro nem finanças; tirar essa conclusão é entrar no terreno da interpretação."
-      },
-      {
-        id: "m1_7",
-        ref: "Efésios 2:8-9",
-        verse: "Porque pela graça sois salvos, mediante a fé; e isto não vem de vós; é dom de Deus; não de obras, para que ninguém se glorie.",
-        statement: "O texto repete duas vezes o advérbio de negação 'não' ('não vem de vós' e 'não de obras') e termina com uma expressão de finalidade iniciada por 'para que'.",
-        answer: "obs",
-        explanation: "Excelente observação pura! Descreve repetições exatas e a conjunção de finalidade ('para que') visíveis diretamente na frase."
-      },
-      {
-        id: "m1_8",
-        ref: "João 3:16",
-        verse: "Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna.",
-        statement: "O texto mostra que o amor de Deus é incondicional e que a cruz é o maior gesto da história.",
-        answer: "int",
-        explanation: "Embora seja uma afirmação teologicamente verdadeira, as palavras 'incondicional', 'cruz' e 'maior gesto da história' não estão escritas em João 3:16."
-      }
-    ];
-
-    // MODULE 2A: Lupa Clicável (2 passages, 5 challenges each)
-    const M2_LUPA_PASSAGES = [
-      {
-        id: "rm6_23",
-        ref: "Romanos 6:23 (ARA)",
-        tokens: [
-          "porque", "o", "salário", "do", "pecado", "é", "a", "morte,",
-          "mas", "o", "dom", "gratuito", "de", "Deus", "é", "a", "vida", "eterna",
-          "em", "Cristo", "Jesus,", "nosso", "Senhor."
-        ],
-        challenges: [
-          {
-            id: "lupa_rm_1",
-            questionNum: "Pergunta 4 da Lupa (Pontes)",
-            prompt: "Clique na conjunção que abre o versículo indicando causa ou explicação.",
-            targets: [0],
-            hint: "Olhe para a primeira palavra do versículo (ponte de explicação).",
-            success: "Exato! 'porque' é uma conjunção explicativa/causal que liga o v. 23 diretamente ao que Paulo disse no versículo anterior."
-          },
-          {
-            id: "lupa_rm_2",
-            questionNum: "Pergunta 4 da Lupa (Pontes)",
-            prompt: "Clique na conjunção adversativa que divide o versículo em dois lados opostos.",
-            targets: [8],
-            hint: "Procure a palavra de oposição/contraste no meio do versículo (como no Minicurso: Mas / Antes / Porém).",
-            success: "Perfeito! 'mas' é a conjunção adversativa que separa o lado do pecado/morte do lado do dom gratuito/vida eterna."
-          },
-          {
-            id: "lupa_rm_3",
-            questionNum: "Pergunta 3 da Lupa (Substantivos)",
-            prompt: "Clique nos DOIS substantivos opostos que nomeiam o resultado de cada metade da frase.",
-            targets: [7, 16],
-            hint: "Um termina a primeira metade ('...é a ____'); o outro aparece na segunda metade ('...é a ____ eterna').",
-            success: "Muito bem! 'morte' e 'vida' são dois substantivos abstratos no singular que formam o contraste central do versículo."
-          },
-          {
-            id: "lupa_rm_4",
-            questionNum: "Pergunta 2 da Lupa (Verbos)",
-            prompt: "Clique nas DUAS ocorrências do verbo de ligação no presente do indicativo.",
-            targets: [5, 14],
-            hint: "É um verbo curto de uma única letra que aparece repetido uma vez em cada metade.",
-            success: "Isso mesmo! O verbo 'é' aparece duas vezes, sempre no presente do indicativo (terceira pessoa do singular), fazendo duas afirmações paralelas."
-          },
-          {
-            id: "lupa_rm_5",
-            questionNum: "Perguntas 1 e 4 da Lupa (Pronome e Preposição)",
-            prompt: "Clique na preposição de lugar/esfera ('em') e no pronome possessivo ('nosso') no fim do versículo.",
-            targets: [18, 21],
-            hint: "Olhe para as últimas cinco palavras do versículo ('___ Cristo Jesus, ___ Senhor.').",
-            success: "Excelente! A preposição 'em' indica onde está a vida eterna, e o pronome possessivo 'nosso' (1ª pessoa do plural) mostra quem fala incluindo os leitores."
-          }
-        ]
-      },
-      {
-        id: "ef2_8_9",
-        ref: "Efésios 2:8-9 (ARA)",
-        tokens: [
-          "Porque", "pela", "graça", "sois", "salvos,", "mediante", "a", "fé;",
-          "e", "isto", "não", "vem", "de", "vós;", "é", "dom", "de", "Deus;",
-          "não", "de", "obras,", "para", "que", "ninguém", "se", "glorie."
-        ],
-        challenges: [
-          {
-            id: "lupa_ef_1",
-            questionNum: "Pergunta 1 da Lupa (Quem?)",
-            prompt: "Clique no pronome pessoal plural que identifica os ouvintes e no pronome indefinido no final.",
-            targets: [13, 23],
-            hint: "Procure 'vós' (segunda pessoa do plural) e a palavra que exclui qualquer pessoa no final ('ninguém').",
-            success: "Certo! 'vós' identifica o grupo de destinatários (plural) e 'ninguém' é um pronome indefinido negativo que não deixa exceções."
-          },
-          {
-            id: "lupa_ef_2",
-            questionNum: "Pergunta 5 da Lupa (Repetições)",
-            prompt: "Clique nas DUAS ocorrências do advérbio de negação que se repete no trecho.",
-            targets: [10, 18],
-            hint: "Procure a palavra negativa curta repetida antes de 'vem' e antes de 'de obras'.",
-            success: "Ótimo olho! O advérbio 'não' aparece duas vezes seguidas para excluir duas origens possíveis ('de vós' e 'de obras')."
-          },
-          {
-            id: "lupa_ef_3",
-            questionNum: "Pergunta 4 da Lupa (Pontes)",
-            prompt: "Clique nas DUAS palavras que formam a conjunção de propósito/finalidade perto do fim.",
-            targets: [21, 22],
-            hint: "Responde à pergunta 'para quê?': duas palavras logo antes de 'ninguém'.",
-            success: "Exato! 'para que' introduz uma oração subordinada de finalidade (propósito), explicando o objetivo da frase anterior."
-          },
-          {
-            id: "lupa_ef_4",
-            questionNum: "Pergunta 3 da Lupa (Substantivos)",
-            prompt: "Clique nos DOIS substantivos abstratos no singular que aparecem no versículo 8 ligados a 'pela' e 'mediante a'.",
-            targets: [2, 7],
-            hint: "Estão logo na primeira linha: 'pela ____' e 'mediante a ____'.",
-            success: "Perfeito! 'graça' e 'fé' são substantivos comuns e abstratos no singular, ambos acompanhados de artigo definido feminino ('a')."
-          },
-          {
-            id: "lupa_ef_5",
-            questionNum: "Pergunta 2 da Lupa (Verbos)",
-            prompt: "Clique nos DOIS verbos do presente do indicativo que afirmam o estado ('sois' e 'é').",
-            targets: [3, 14],
-            hint: "Um está na 2ª pessoa do plural ('____ salvos') e o outro na 3ª pessoa do singular ('____ dom de Deus').",
-            success: "Muito bem! Ambos estão no modo indicativo (afirmação, não ordem) e no tempo presente."
-          }
-        ]
-      }
-    ];
-
-    // MODULE 2B: Quiz das 5 Perguntas da Lupa (5 questions)
-    const M2_QUIZ = [
-      {
-        id: "m2q_1",
-        tag: "Pergunta 1 · Sujeito e Pronomes",
-        verse: "“Fazei tudo sem murmurações nem contendas” (Filipenses 2:14)",
-        question: "Qual observação responde corretamente à Pergunta 1 ('Quem faz a ação?')?",
-        options: [
-          { text: "O sujeito não está escrito com nome, mas está escondido na terminação do verbo 'Fazei' (segunda pessoa do plural: vós).", correct: true },
-          { text: "Paulo está falando apenas com os pastores da igreja porque eles devem dar o exemplo.", correct: false },
-          { text: "O sujeito é 'tudo', pois vem logo depois do verbo.", correct: false }
-        ],
-        explanation: "Na Pergunta 1 da Lupa, olhamos a terminação do verbo: 'Fazei' é 2ª pessoa do plural (sujeito oculto 'vós'). 'tudo' é o objeto direto."
-      },
-      {
-        id: "m2q_2",
-        tag: "Pergunta 2 · Verbos",
-        verse: "“O SENHOR é o meu pastor; nada me faltará.” (Salmo 23:1)",
-        question: "O que a Pergunta 2 da Lupa identifica nos verbos deste versículo?",
-        options: [
-          { text: "Ambos os verbos estão no passado para lembrar o que Deus já fez.", correct: false },
-          { text: "Há uma mudança de tempo verbal: o primeiro verbo ('é') está no presente do indicativo e o segundo ('faltará') está no futuro do presente.", correct: true },
-          { text: "O verbo 'faltará' está no modo imperativo, dando uma ordem ao leitor.", correct: false }
-        ],
-        explanation: "Olhar mudanças de tempo verbal é uma das observações mais fortes da Lupa: presente ('é') → futuro ('faltará'), ambos no indicativo."
-      },
-      {
-        id: "m2q_3",
-        tag: "Pergunta 3 · Substantivos e Artigos",
-        verse: "“mas recebereis poder, ao descer sobre vós o Espírito Santo” (Atos 1:8)",
-        question: "Qual observação pertence à Pergunta 3 ('Tipos de palavras: substantivos e artigos')?",
-        options: [
-          { text: "O substantivo 'poder' é abstrato, está no singular e aparece sem artigo definido ('o') nem indefinido ('um').", correct: true },
-          { text: "Esse poder significa capacidade de fazer milagres e pregar com ousadia.", correct: false },
-          { text: "A palavra 'ao' é um substantivo próprio que indica o momento.", correct: false }
-        ],
-        explanation: "Identificar se o substantivo é concreto ou abstrato, singular ou plural, e se tem artigo ou não é exatamente o coração da Pergunta 3."
-      },
-      {
-        id: "m2q_4",
-        tag: "Pergunta 4 · Pontes (Conjunções e Preposições)",
-        verse: "“Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições” (Filipenses 4:6)",
-        question: "Qual é a função da palavra 'porém' nessa frase?",
-        options: [
-          { text: "É uma preposição de lugar que mostra onde orar.", correct: false },
-          { text: "É uma conjunção adversativa que marca contraste entre 'não andar ansiosos' e tornar conhecidas as petições diante de Deus.", correct: true },
-          { text: "É uma conjunção causal que explica o motivo da ansiedade.", correct: false }
-        ],
-        explanation: "Conforme o Minicurso: Mas / Antes / Porém são pontes de oposição ou contraste."
-      },
-      {
-        id: "m2q_5",
-        tag: "Pergunta 5 · O que falta ou sobra?",
-        verse: "“...tanto em Jerusalém como em toda a Judeia e Samaria e até aos confins da terra.” (Atos 1:8)",
-        question: "Qual observação nasce diretamente da Pergunta 5 ('Há algo que falta ou que sobra?')?",
-        options: [
-          { text: "A palavra 'toda' aparece somente antes de 'Judeia', não sendo usada antes de 'Jerusalém' nem de 'Samaria'.", correct: true },
-          { text: "Lucas esqueceu de mencionar a Galileia porque os apóstolos já tinham pregado lá.", correct: false },
-          { text: "A lista ensina que primeiro devemos evangelizar nossa família e depois outros países.", correct: false }
-        ],
-        explanation: "A Pergunta 5 procura detalhes assimétricos visíveis na frase: a presença de 'toda' em apenas um item da lista é um fato observável no papel."
-      }
-    ];
-
-    // MODULE 3: O Binóculo (6 passagens para classificar nos 5 padrões)
     const M3_LENSES = [
       { id: "contraste", label: "Contrastes", desc: "Duas ideias ou grupos opostos lado a lado." },
       { id: "progressao", label: "Progressões e Listas", desc: "Sequência que cresce, avança ou enumera itens." },
@@ -383,280 +141,13 @@
       { id: "figura", label: "Figuras de Linguagem", desc: "Comparação ('como...') ou linguagem figurada." }
     ];
 
-    const M3_ITEMS = [
-      {
-        id: "m3_1",
-        ref: "Provérbios 15:1 (ARA)",
-        verse: "“A resposta branda desvia o furor, mas a palavra dura suscita a ira.”",
-        answer: "contraste",
-        explanation: "A conjunção 'mas' coloca dois pares opostos frente a frente: 'resposta branda' vs. 'palavra dura' e 'desvia o furor' vs. 'suscita a ira'.",
-        sampleObs: "Contraste entre dois tipos de fala: o versículo opõe, por meio da conjunção 'mas', a 'resposta branda' (que 'desvia o furor') à 'palavra dura' (que 'suscita a ira')."
-      },
-      {
-        id: "m3_2",
-        ref: "2 Pedro 1:5-7 (ARA)",
-        verse: "“...associai com a vossa fé a virtude; com a virtude, o conhecimento; com o conhecimento, o domínio próprio; com o domínio próprio, a perseverança; com a perseverança, a piedade...”",
-        answer: "progressao",
-        explanation: "O texto constrói uma lista encadeada em progressão, somando um termo novo ao anterior passo a passo.",
-        sampleObs: "Lista em cadeia: o texto enumera uma sequência de qualidades ligando cada novo substantivo diretamente ao anterior ('fé' → 'virtude' → 'conhecimento' → 'domínio próprio' → 'perseverança' → 'piedade')."
-      },
-      {
-        id: "m3_3",
-        ref: "1 Coríntios 13:4-5 (ARA)",
-        verse: "“O amor é paciente, é benigno; o amor não arde em ciúmes, não se ufana, não se ensoberbece, não se conduz inconvenientemente, não procura os seus interesses, não se exaspera...”",
-        answer: "repeticao",
-        explanation: "Além de repetir 'o amor', o trecho repete a palavra 'não' seis vezes seguidas para estruturar a frase.",
-        sampleObs: "Repetição intencional do advérbio 'não': após duas afirmações positivas, o texto repete a negação 'não' seis vezes consecutivas ligadas ao mesmo sujeito ('o amor')."
-      },
-      {
-        id: "m3_4",
-        ref: "Gálatas 6:7 (ARA)",
-        verse: "“...pois aquilo que o homem semear, isso também ceifará.”",
-        answer: "causa",
-        explanation: "A primeira ação ('semear') determina diretamente o resultado que vem depois ('isso também ceifará').",
-        sampleObs: "Relação de causa e efeito: o versículo liga uma ação inicial ('semear') ao seu resultado correspondente ('isso também ceifará'), usando o pronome 'isso' para conectar os dois verbos."
-      },
-      {
-        id: "m3_5",
-        ref: "Salmo 103:13 (ARA)",
-        verse: "“Como um pai se compadece de seus filhos, assim o SENHOR se compadece dos que o temem.”",
-        answer: "figura",
-        explanation: "O uso explícito de 'Como... assim...' cria uma figura de comparação entre a compaixão de um pai e a compaixão do SENHOR.",
-        sampleObs: "Figura de comparação com 'Como... assim': o versículo compara a compaixão do SENHOR pelos que o temem à atitude de um pai com seus filhos, repetindo o mesmo verbo ('se compadece')."
-      },
-      {
-        id: "m3_6",
-        ref: "Salmo 1:1 (ARA)",
-        verse: "“...não anda no conselho dos ímpios, não se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores.”",
-        answer: "progressao",
-        explanation: "Como mostra o próprio Minicurso: há uma progressão visível nas posturas corporais: andar (passar) → deter-se (parar) → assentar-se (ficar sentado).",
-        sampleObs: "Progressão de ações e lista tripla: os três verbos do versículo 1 avançam do movimento ('anda') para a parada ('se detém') e depois para a permanência sentada ('se assenta')."
-      }
-    ];
-
-    // MODULE 4: O Mapa (Lucas 19:1-10 case study, target v. 10)
-    const M4_PASSAGE = [
-      { v: 1, text: "Entrando em Jericó, atravessava Jesus a cidade." },
-      { v: 2, text: "Eis que um homem, chamado Zaqueu, maioral dos publicanos e rico," },
-      { v: 3, text: "procurava ver quem era Jesus, mas não podia, por causa da multidão, por ser ele de pequena estatura." },
-      { v: 4, text: "Então, correndo adiante, subiu a um sicômoro a fim de vê-lo, porque por ali havia de passar." },
-      { v: 5, text: "Quando Jesus chegou àquele lugar, olhando para cima, disse-lhe: Zaqueu, desce depressa, pois me convém ficar hoje em tua casa." },
-      { v: 6, text: "Ele desceu a toda a pressa e o recebeu com alegria." },
-      { v: 7, text: "Todos os que viram isto murmuravam, dizendo que ele se hospedara com homem pecador." },
-      { v: 8, text: "Entrementes, Zaqueu se levantou e disse ao Senhor: Senhor, resolvo dar aos pobres a metade dos meus bens; e, se nalguma coisa tenho defraudado alguém, restituo quatro vezes mais." },
-      { v: 9, text: "Então, Jesus lhe disse: Hoje, houve salvação nesta casa, pois que também este é filho de Abraão." },
-      { v: 10, text: "Porque o Filho do Homem veio buscar e salvar o perdido.", target: true }
-    ];
-
-    const M4_QUESTIONS = [
-      {
-        id: "m4_1",
-        journalistQ: "1. Onde estão fisicamente?",
-        question: "Olhando para a 'vizinhança' do versículo 10, em que cidade e ambiente acontece esta cena?",
-        evidenceVerses: [1, 5, 9],
-        options: [
-          { text: "Na cidade de Jericó (v. 1), dentro da casa de Zaqueu ('nesta casa', vv. 5 e 9).", correct: true },
-          { text: "Em Jerusalém, no pátio do templo durante a festa da Páscoa.", correct: false },
-          { text: "O texto de Lucas 19:1-10 não informa nenhuma cidade.", correct: false }
-        ],
-        explanation: "Mesmo que o v. 10 sozinho não diga o lugar, o Mapa revela logo no v. 1 que Jesus entrou em Jericó, e os vv. 5 e 9 mostram que estão na casa de Zaqueu."
-      },
-      {
-        id: "m4_2",
-        journalistQ: "2. Quem está falando e com quem?",
-        question: "No versículo 10, quem pronuncia a frase e a quem ela foi dirigida diretamente segundo o versículo anterior?",
-        evidenceVerses: [8, 9],
-        options: [
-          { text: "Zaqueu falando para a multidão que estava do lado de fora.", correct: false },
-          { text: "Jesus falando a Zaqueu ('Jesus lhe disse', v. 9), na presença dos que acompanhavam a cena.", correct: true },
-          { text: "O evangelista Lucas fazendo um comentário final sem falar com ninguém.", correct: false }
-        ],
-        explanation: "O v. 9 mostra claramente o falante e o ouvinte: 'Então, Jesus lhe disse' (respondendo à declaração de Zaqueu no v. 8)."
-      },
-      {
-        id: "m4_3",
-        journalistQ: "3. O que aconteceu logo antes?",
-        question: "Qual sequência de fatos antecede imediatamente as palavras de Jesus nos versículos 9 e 10?",
-        evidenceVerses: [7, 8],
-        options: [
-          { text: "A multidão murmurou porque Jesus se hospedou com um pecador (v. 7) e Zaqueu declarou que daria metade dos bens aos pobres e restituiria quatro vezes mais a quem defraudou (v. 8).", correct: true },
-          { text: "Os discípulos perguntaram a Jesus quando seria restaurado o reino a Israel.", correct: false },
-          { text: "Zaqueu ainda estava em cima da árvore pedindo socorro.", correct: false }
-        ],
-        explanation: "Ver o que veio logo antes (vv. 7–8) evita ler o v. 10 isolado como uma frase solta no ar."
-      },
-      {
-        id: "m4_4",
-        journalistQ: "4. Como o v. 10 se conecta ao v. 9?",
-        question: "Que palavra abre o versículo 10 e qual palavra-chave liga o v. 9 ao v. 10?",
-        evidenceVerses: [9, 10],
-        options: [
-          { text: "Abre com a conjunção 'Mas' e muda totalmente de assunto.", correct: false },
-          { text: "Abre com a conjunção explicativa 'Porque' e retoma a família da palavra 'salvação' (v. 9) no verbo 'salvar' (v. 10).", correct: true },
-          { text: "Não existe nenhuma palavra de ligação entre o v. 9 e o v. 10.", correct: false }
-        ],
-        explanation: "Excelente leitura de Mapa! 'Porque' conecta o v. 10 como razão do v. 9, e 'salvação' (v. 9) se liga diretamente a 'salvar' (v. 10)."
-      },
-      {
-        id: "m4_5",
-        journalistQ: "5. O que o texto encaixa no capítulo?",
-        question: "Qual observação de contexto compara corretamente o começo (vv. 2-3) com o fechamento da cena (v. 10)?",
-        evidenceVerses: [2, 3, 10],
-        options: [
-          { text: "No v. 3, Zaqueu 'procurava ver' Jesus; no v. 10, o verbo de busca reaparece invertendo quem procura: 'o Filho do Homem veio buscar'.", correct: true },
-          { text: "Isso prova que pessoas ricas sempre encontram mais dificuldade para se converter.", correct: false },
-          { text: "O v. 10 mostra que devemos subir em árvores para enxergar melhor a vontade de Deus.", correct: false }
-        ],
-        explanation: "Olha que achado incrível do Mapa: uma observação 100% factual que liga a busca de Zaqueu (v. 3) à busca do Filho do Homem (v. 10), sem nenhuma interpretação!"
-      }
-    ];
-
-    // MODULE 5: Cirurgia Textual (Despir a teologia -> Observação pura)
-    const M5_CASES = [
-      {
-        id: "m5_1",
-        ref: "Romanos 6:23 (ARA)",
-        verse: "“porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor.”",
-        badPhrase: "“Romanos 6:23 ensina que ninguém merece ir para o céu e que Deus nos dá a salvação de graça.”",
-        options: [
-          {
-            text: "O versículo contrasta dois substantivos por meio da conjunção 'mas': do lado do pecado aparece a palavra 'salário' (ligada à 'morte'); do lado de Deus aparece a expressão 'dom gratuito' (ligada à 'vida eterna').",
-            correct: true
-          },
-          {
-            text: "A expressão 'dom gratuito' significa que não podemos comprar o perdão de Deus com boas obras.",
-            correct: false,
-            whyWrong: "Ainda tem 'significa que' e traz o conceito de 'boas obras' que não está escrito neste versículo."
-          },
-          {
-            text: "Paulo mostra que Deus ama o pecador e quer dar vida eterna a todos os que se arrependem.",
-            correct: false,
-            whyWrong: "As palavras 'ama', 'quer' e 'arrependem' não aparecem em Romanos 6:23 — isso é teologia trazida de fora."
-          }
-        ]
-      },
-      {
-        id: "m5_2",
-        ref: "Salmo 23:1 (ARA)",
-        verse: "“O SENHOR é o meu pastor; nada me faltará.”",
-        badPhrase: "“O Salmo 23:1 significa que Deus cuida de cada detalhe da nossa vida como um pai amoroso.”",
-        options: [
-          {
-            text: "O salmista nos ensina a confiar sempre na provisão diária do Senhor em tempos difíceis.",
-            correct: false,
-            whyWrong: "Usa 'nos ensina' e 'provisão diária em tempos difíceis', que já são interpretação e aplicação."
-          },
-          {
-            text: "O versículo usa uma figura de linguagem chamando o 'SENHOR' de 'pastor', com o pronome possessivo na primeira pessoa do singular ('meu'), seguida de uma afirmação no futuro: 'nada me faltará'.",
-            correct: true
-          },
-          {
-            text: "O texto compara Deus a um pai protetor que nunca abandona as suas ovelhas.",
-            correct: false,
-            whyWrong: "A palavra 'pai' e a palavra 'ovelhas' nem estão escritas no versículo 1!"
-          }
-        ]
-      },
-      {
-        id: "m5_3",
-        ref: "João 3:16 (ARA)",
-        verse: "“Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna.”",
-        badPhrase: "“João 3:16 prova que Jesus morreu na cruz por toda a humanidade para perdoar os nossos pecados.”",
-        options: [
-          {
-            text: "O versículo apresenta uma sequência de ações de Deus no passado ('amou' e 'deu o seu Filho unigênito') seguida de uma oração de propósito ('para que') com um contraste no presente ('não pereça, mas tenha a vida eterna') ligado à condição 'todo o que nele crê'.",
-            correct: true
-          },
-          {
-            text: "O texto explica que o sacrifício de Cristo na cruz foi suficiente para apagar a culpa de quem crê.",
-            correct: false,
-            whyWrong: "As palavras 'sacrifício', 'cruz' e 'culpa' não estão literalmente escritas em João 3:16."
-          },
-          {
-            text: "A expressão 'todo o que nele crê' significa que a salvação é oferecida sem acepção de pessoas.",
-            correct: false,
-            whyWrong: "Usa 'significa que' e transforma a gramática em conclusão teológica ('sem acepção de pessoas')."
-          }
-        ]
-      },
-      {
-        id: "m5_4",
-        ref: "Filipenses 4:6 (ARA)",
-        verse: "“Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições, pela oração e pela súplica, com ações de graças.”",
-        badPhrase: "“Devemos sempre agradecer a Deus antes mesmo de receber a bênção, porque a ansiedade é falta de fé.”",
-        options: [
-          {
-            text: "Paulo ensina que a oração acompanhada de gratidão é o remédio espiritual contra a preocupação.",
-            correct: false,
-            whyWrong: "Usa 'ensina que' e cria a metáfora 'remédio espiritual', que não está no texto."
-          },
-          {
-            text: "O texto mostra que o crente não pode ficar ansioso porque isso desagrada a Deus.",
-            correct: false,
-            whyWrong: "O versículo não menciona 'desagrada a Deus' — isso é uma dedução interpretativa."
-          },
-          {
-            text: "O versículo contrasta uma proibição abrangente ('Não andeis ansiosos de coisa alguma') com uma orientação introduzida por 'em tudo, porém', listando três termos ligados ao ato de falar com Deus: 'oração', 'súplica' e 'ações de graças'.",
-            correct: true
-          }
-        ]
-      },
-      {
-        id: "m5_5",
-        ref: "Efésios 2:8-9 (ARA)",
-        verse: "“Porque pela graça sois salvos, mediante a fé; e isto não vem de vós; é dom de Deus; não de obras, para que ninguém se glorie.”",
-        badPhrase: "“Esse texto prova que a salvação é somente pela graça e destrói o orgulho humano.”",
-        options: [
-          {
-            text: "O versículo afirma que somos salvos apenas por Jesus e que não devemos nos achar melhores do que os outros.",
-            correct: false,
-            whyWrong: "Traz 'não devemos' (aplicação) e muda o texto ('apenas por Jesus' não aparece literalmente aqui)."
-          },
-          {
-            text: "O texto liga a declaração 'sois salvos' a duas expressões ('pela graça' e 'mediante a fé'), opõe duas negações ('não vem de vós' e 'não de obras') à afirmação 'é dom de Deus' e fecha com a finalidade 'para que ninguém se glorie'.",
-            correct: true
-          },
-          {
-            text: "A frase 'não de obras' significa que o esforço religioso não tem valor diante de Deus.",
-            correct: false,
-            whyWrong: "Usa 'significa que' e interpreta o sentido teológico de 'obras' como 'esforço religioso'."
-          }
-        ]
-      }
-    ];
-
-    // MODULE 6: Oficina Livre Passages + Trap Detector
     const WORKSHOP_PASSAGES = [
-      {
-        id: "rm6_23",
-        ref: "Romanos 6:23 (ARA)",
-        text: "porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor."
-      },
-      {
-        id: "jo3_16",
-        ref: "João 3:16 (ARA)",
-        text: "Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna."
-      },
-      {
-        id: "fp4_6_7",
-        ref: "Filipenses 4:6-7 (ARA)",
-        text: "6 Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições, pela oração e pela súplica, com ações de graças. 7 E a paz de Deus, que excede todo o entendimento, guardará o vosso coração e a vossa mente em Cristo Jesus."
-      },
-      {
-        id: "ef2_8_9",
-        ref: "Efésios 2:8-9 (ARA)",
-        text: "8 Porque pela graça sois salvos, mediante a fé; e isto não vem de vós; é dom de Deus; 9 não de obras, para que ninguém se glorie."
-      },
-      {
-        id: "sl23_1_3",
-        ref: "Salmo 23:1-3 (ARA)",
-        text: "1 O SENHOR é o meu pastor; nada me faltará. 2 Ele me faz repousar em pastos verdejantes. Leva-me para junto das águas de descanso; 3 refrigera-me a alma. Guia-me pelas veredas da justiça por amor do seu nome."
-      },
-      {
-        id: "custom",
-        ref: "Outro versículo (colar manualmente)",
-        text: ""
-      }
+      { id: "rm6_23", ref: "Romanos 6:23 (ARA)", text: "porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus, nosso Senhor." },
+      { id: "jo3_16", ref: "João 3:16 (ARA)", text: "Porque Deus amou ao mundo de tal maneira que deu o seu Filho unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna." },
+      { id: "fp4_6_7", ref: "Filipenses 4:6-7 (ARA)", text: "6 Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições, pela oração e pela súplica, com ações de graças. 7 E a paz de Deus, que excede todo o entendimento, guardará o vosso coração e a vossa mente em Cristo Jesus." },
+      { id: "ef2_8_9", ref: "Efésios 2:8-9 (ARA)", text: "8 Porque pela graça sois salvos, mediante a fé; e isto não vem de vós; é dom de Deus; 9 não de obras, para que ninguém se glorie." },
+      { id: "sl23_1_3", ref: "Salmo 23:1-3 (ARA)", text: "1 O SENHOR é o meu pastor; nada me faltará. 2 Ele me faz repousar em pastos verdejantes. Leva-me para junto das águas de descanso; 3 refrigera-me a alma. Guia-me pelas veredas da justiça por amor do seu nome." },
+      { id: "custom", ref: "Outro versículo (da Bíblia Completa ou colar ARA)", text: "" }
     ];
 
     const TRAP_PATTERNS = [
@@ -669,27 +160,100 @@
       { regex: /\bprova\s+que\b|\bmostra\s+que\s+deus\b/i, label: "“prova que / mostra que Deus”", tip: "Soa como conclusão teológica. Descreva o fato gramatical ou estrutural visível no versículo." }
     ];
 
-    // =========================================================================
-    // STATE MANAGEMENT (with localStorage)
-    // =========================================================================
+    const LUPA_BRUSHES = [
+      { id: "verb", label: "Verbos", cls: "brush-verb", desc: "Ações, tempos e modos" },
+      { id: "bridge", label: "Pontes", cls: "brush-bridge", desc: "Conjunções e preposições" },
+      { id: "subj", label: "Sujeito / Pron.", cls: "brush-subj", desc: "Quem faz e posse" },
+      { id: "pattern", label: "Rep./Contraste", cls: "brush-pattern", desc: "Padrões do Binóculo" },
+      { id: "noun", label: "Substantivos", cls: "brush-noun", desc: "Termos-chave e semântica" },
+      { id: "erase", label: "Borracha", cls: "", desc: "Limpar marcação" }
+    ];
 
+    // =========================================================================
+    // HELPERS & SMART ROUND ENGINE
+    // =========================================================================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeSearch(s) {
+      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function pickBatchIds(allItems, count, answeredMap, prevIds) {
+      const prevSet = new Set(prevIds || []);
+      const unseen = allItems.filter(it => !answeredMap[it.id]);
+      const seenNotPrev = allItems.filter(it => answeredMap[it.id] && !prevSet.has(it.id));
+      const seenPrev = allItems.filter(it => answeredMap[it.id] && prevSet.has(it.id));
+
+      const ordered = [
+        ...shuffleArray(unseen),
+        ...shuffleArray(seenNotPrev),
+        ...shuffleArray(seenPrev)
+      ];
+      return ordered.slice(0, Math.min(count, allItems.length)).map(x => x.id);
+    }
+
+    function makeShuffledOrder(len) {
+      return shuffleArray(Array.from({ length: len }, (_, i) => i));
+    }
+
+    function getOptionOrder(qId, len) {
+      if (!state.rounds.optOrder[qId] || state.rounds.optOrder[qId].length !== len) {
+        state.rounds.optOrder[qId] = makeShuffledOrder(len);
+        saveState();
+      }
+      return state.rounds.optOrder[qId];
+    }
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
     function defaultState() {
       return {
         activeModule: "m1",
-        m1: {}, // { cardId: { chosen, correct } }
-        m2Passage: "rm6_23",
-        m2Lupa: {}, // { challengeId: { solved: true, selected: [...], wrongClicks: 0 } }
-        m2Quiz: {}, // { qId: { chosenIdx, correct } }
-        m3: {}, // { itemId: { chosen, correct } }
-        m4: {}, // { qId: { chosenIdx, correct } }
-        m5: {}, // { caseId: { chosenIdx, correct } }
+        m1: {},
+        m2Passage: "rm6_23", // or "infinite"
+        m2Lupa: {},
+        m2Quiz: {},
+        m3: {},
+        m4: {},
+        m5: {},
+        mastered: { m1: [], m2Quiz: [], m3: [], m4: [], m5: [] },
+        rounds: {
+          m1: { num: 1, ids: M1_CARDS.slice(0, 8).map(x => x.id) },
+          m2Quiz: { num: 1, ids: M2_QUIZ.slice(0, 5).map(x => x.id) },
+          m3: { num: 1, ids: M3_ITEMS.slice(0, 6).map(x => x.id) },
+          m4Case: M4_CASES[0].id,
+          m5: { num: 1, ids: M5_CASES.slice(0, 5).map(x => x.id) },
+          optOrder: {}
+        },
+        infinite: {
+          bookFilter: "ANY",
+          solvedCount: 0,
+          current: null // { abbrev, bookName, chap, verse, ref, tokens, questionNum, prompt, targets, hint, success, selected, lastWrong, solved }
+        },
         workshop: {
           passageId: "rm6_23",
           customRef: "",
           customText: "",
           customAraUrl: "",
           goal: 15,
-          notes: [] // { id, passageId, passageKey, section, domain, text }
+          notes: []
         },
         bible: {
           testament: "ALL",
@@ -712,12 +276,16 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
+        const def = defaultState();
         return {
-          ...defaultState(),
-          ...parsed,
-          workshop: { ...defaultState().workshop, ...(parsed.workshop || {}) },
-          bible: { ...defaultState().bible, ...(parsed.bible || {}) }
+          ...def,
+          ...p,
+          mastered: { ...def.mastered, ...(p.mastered || {}) },
+          rounds: { ...def.rounds, ...(p.rounds || {}), optOrder: { ...(p.rounds?.optOrder || {}) } },
+          infinite: { ...def.infinite, ...(p.infinite || {}) },
+          workshop: { ...def.workshop, ...(p.workshop || {}) },
+          bible: { ...def.bible, ...(p.bible || {}) }
         };
       } catch (e) {
         return defaultState();
@@ -725,62 +293,285 @@
     }
 
     let state = loadState();
+    let forcedLupaChallengeId = null;
     let m4ActiveHighlight = [];
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function markMastered(modKey, id) {
+      if (!state.mastered[modKey]) state.mastered[modKey] = [];
+      if (!state.mastered[modKey].includes(id)) state.mastered[modKey].push(id);
+    }
+
+    function startNewRound(modKey) {
+      if (modKey === "m1") {
+        const nextIds = pickBatchIds(M1_CARDS, 8, state.m1, state.rounds.m1.ids);
+        nextIds.forEach(id => { delete state.m1[id]; });
+        state.rounds.m1 = { num: (state.rounds.m1.num || 1) + 1, ids: nextIds };
+      } else if (modKey === "m2Quiz") {
+        const nextIds = pickBatchIds(M2_QUIZ, 5, state.m2Quiz, state.rounds.m2Quiz.ids);
+        nextIds.forEach(id => {
+          delete state.m2Quiz[id];
+          const q = M2_QUIZ.find(x => x.id === id);
+          if (q) state.rounds.optOrder[id] = makeShuffledOrder(q.options.length);
+        });
+        state.rounds.m2Quiz = { num: (state.rounds.m2Quiz.num || 1) + 1, ids: nextIds };
+      } else if (modKey === "m3") {
+        const nextIds = pickBatchIds(M3_ITEMS, 6, state.m3, state.rounds.m3.ids);
+        nextIds.forEach(id => { delete state.m3[id]; });
+        state.rounds.m3 = { num: (state.rounds.m3.num || 1) + 1, ids: nextIds };
+      } else if (modKey === "m4") {
+        const currIdx = M4_CASES.findIndex(c => c.id === state.rounds.m4Case);
+        const nextCase = M4_CASES[(currIdx + 1) % M4_CASES.length];
+        state.rounds.m4Case = nextCase.id;
+        nextCase.questions.forEach(q => {
+          state.rounds.optOrder[q.id] = makeShuffledOrder(q.options.length);
+        });
+        m4ActiveHighlight = [];
+      } else if (modKey === "m5") {
+        const nextIds = pickBatchIds(M5_CASES, 5, state.m5, state.rounds.m5.ids);
+        nextIds.forEach(id => {
+          delete state.m5[id];
+          const c = M5_CASES.find(x => x.id === id);
+          if (c) state.rounds.optOrder[id] = makeShuffledOrder(c.options.length);
+        });
+        state.rounds.m5 = { num: (state.rounds.m5.num || 1) + 1, ids: nextIds };
+      }
+      saveState();
+      render();
+    }
+
+    // =========================================================================
+    // BIBLE DATA LOADER + LUPA INFINITA GENERATOR (66 BOOKS)
+    // =========================================================================
+    let bibleIndex = null;
+    let bibleIndexLoading = false;
+    let bibleIndexError = null;
+    const bibleBookCache = {};
+    let bibleBookLoading = null;
+    let infiniteLoading = false;
+
+    async function loadBibleIndex() {
+      if (bibleIndex) return bibleIndex;
+      if (bibleIndexLoading) return null;
+      bibleIndexLoading = true;
+      bibleIndexError = null;
+      try {
+        const resp = await fetch("./biblia/index.json");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        bibleIndex = await resp.json();
+        return bibleIndex;
+      } catch (err) {
+        bibleIndexError = "Não foi possível carregar o índice da Bíblia (" + err.message + ").";
+        return null;
+      } finally {
+        bibleIndexLoading = false;
+      }
+    }
+
+    async function loadBibleBook(abbrev) {
+      if (bibleBookCache[abbrev]) return bibleBookCache[abbrev];
+      bibleBookLoading = abbrev;
+      try {
+        const resp = await fetch(`./biblia/${abbrev}.json`);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        bibleBookCache[abbrev] = data;
+        return data;
+      } catch (err) {
+        bibleIndexError = "Não foi possível carregar o livro (" + err.message + ").";
+        return null;
+      } finally {
+        bibleBookLoading = null;
+      }
+    }
+
+    function cleanWord(tok) {
+      return tok.replace(/^[^a-zA-ZÀ-ÿ]+|[^a-zA-ZÀ-ÿ]+$/g, "").toLowerCase();
+    }
+
+    const INF_SETS = {
+      adv: {
+        words: new Set(["mas", "porém", "contudo", "todavia", "entretanto"]),
+        qNum: "Pergunta 4 da Lupa (Ponte de Oposição)",
+        makePrompt: (n) => n === 1
+          ? "Clique na conjunção adversativa que marca oposição ou contraste neste versículo."
+          : `Clique nas ${n} conjunções adversativas (oposição/contraste) deste versículo.`,
+        hint: "Procure pontes de contraste como: mas, porém, contudo, todavia ou entretanto.",
+        makeSuccess: (ws) => `Exato! ${ws.join(", ")} indica contraste ou virada de ideia dentro da frase.`
+      },
+      causal: {
+        words: new Set(["porque", "pois", "portanto", "porquanto"]),
+        qNum: "Pergunta 4 da Lupa (Ponte de Causa/Conclusão)",
+        makePrompt: (n) => n === 1
+          ? "Clique na conjunção de explicação, causa ou conclusão neste versículo."
+          : `Clique nas ${n} conjunções de causa/conclusão deste versículo.`,
+        hint: "Procure pontes lógicas como: porque, pois, portanto ou porquanto.",
+        makeSuccess: (ws) => `Perfeito! ${ws.join(", ")} mostra a lógica de razão ou conclusão no raciocínio do autor.`
+      },
+      neg: {
+        words: new Set(["não", "nem", "nunca", "jamais", "ninguém", "nada"]),
+        qNum: "Pergunta 2/4 da Lupa (Negações)",
+        makePrompt: (n) => n === 1
+          ? "Clique na palavra de negação presente neste versículo."
+          : `Clique em TODAS as ${n} palavras de negação presentes neste versículo.`,
+        hint: "Procure termos negativos como: não, nem, nunca, jamais, ninguém ou nada.",
+        makeSuccess: (ws) => `Muito bem! As negações (${ws.join(", ")}) mostram o que o texto exclui ou proíbe.`
+      },
+      prep: {
+        words: new Set(["sobre", "até", "diante", "entre", "contra", "junto", "para"]),
+        qNum: "Pergunta 4 da Lupa (Preposições)",
+        makePrompt: (n) => n === 1
+          ? "Clique na preposição de direção, lugar, limite ou finalidade (ex.: sobre, até, diante, entre, contra, junto, para)."
+          : `Clique nas ${n} preposições (sobre, até, diante, entre, contra, junto, para) neste versículo.`,
+        hint: "Procure palavras curtas de ligação espacial/direção/finalidade: sobre, até, diante, entre, contra, junto ou para.",
+        makeSuccess: (ws) => `Ótimo olho! ${ws.join(", ")} liga termos indicando direção, lugar, limite ou finalidade.`
+      },
+      pron: {
+        words: new Set(["eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "meu", "minha", "meus", "minhas", "teu", "tua", "teus", "tuas", "seu", "sua", "seus", "suas", "nosso", "nossa", "nossos", "nossas", "vosso", "vossa", "vossos", "vossas"]),
+        qNum: "Pergunta 1 da Lupa (Quem? Pronomes)",
+        makePrompt: (n) => n === 1
+          ? "Clique no pronome pessoal ou possessivo explícito neste versículo."
+          : `Clique nos ${n} pronomes pessoais ou possessivos explícitos neste versículo.`,
+        hint: "Procure pronomes como eu, tu, ele, vós, nós, meu, teu, seu, nosso, vosso (e seus plurais/femininos).",
+        makeSuccess: (ws) => `Certo! Os pronomes (${ws.join(", ")}) ajudam a identificar quem fala, quem ouve e a quem pertence cada ação.`
+      }
+    };
+
+    const STOP_REPEAT = new Set(["para", "como", "mais", "pelo", "pela", "pelos", "pelas", "isso", "isto", "esta", "este", "estas", "estes", "qual", "quais", "quem", "quando", "onde", "tudo", "todo", "toda", "todos", "todas", "também", "assim", "então", "ainda", "muito", "sobre", "entre", "porque", "pois", "porém", "disse", "eram", "foram", "está", "estão", "havia"]);
+
+    const POPULAR_BOOKS = ["sl", "pv", "is", "mt", "mc", "lc", "jo", "atos", "rm", "1co", "gl", "ef", "fp", "cl", "hb", "tg", "1pe", "1jo"];
+
+    function buildInfiniteChallengeFromVerse(book, chapNum, verseNum, text) {
+      const tokens = text.split(/\s+/).filter(Boolean);
+      if (tokens.length < 10 || tokens.length > 48) return null;
+
+      const candidates = [];
+
+      // Check lexical categories
+      for (const [key, cfg] of Object.entries(INF_SETS)) {
+        const hits = [];
+        tokens.forEach((t, idx) => {
+          if (cfg.words.has(cleanWord(t))) hits.push(idx);
+        });
+        if (hits.length >= 1 && hits.length <= 3) {
+          const foundLabels = hits.map(i => `“${cleanWord(tokens[i])}”`);
+          candidates.push({
+            questionNum: cfg.qNum,
+            prompt: cfg.makePrompt(hits.length),
+            targets: hits,
+            hint: cfg.hint,
+            success: cfg.makeSuccess(foundLabels)
+          });
+        }
+      }
+
+      // Check meaningful repeated words (Pergunta 5 da Lupa!)
+      const freq = {};
+      tokens.forEach((t, idx) => {
+        const w = cleanWord(t);
+        if (w.length >= 4 && !STOP_REPEAT.has(w)) {
+          if (!freq[w]) freq[w] = [];
+          freq[w].push(idx);
+        }
+      });
+      const repEntries = Object.entries(freq).filter(([_, idxs]) => idxs.length >= 2 && idxs.length <= 3);
+      if (repEntries.length > 0) {
+        const [repWord, repIdxs] = repEntries[Math.floor(Math.random() * repEntries.length)];
+        candidates.push({
+          questionNum: "Pergunta 5 da Lupa (Palavra Repetida)",
+          prompt: `Clique nas ${repIdxs.length} ocorrências da palavra que aparece repetida neste versículo.`,
+          targets: repIdxs,
+          hint: `Leia o versículo devagar: há uma palavra de ${repWord.length} letras que se repete ${repIdxs.length} vezes.`,
+          success: `Excelente! A palavra “${repWord}” aparece repetida ${repIdxs.length} vezes dentro do mesmo versículo.`
+        });
+      }
+
+      if (candidates.length === 0) return null;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      return {
+        abbrev: book.abbrev,
+        bookName: book.name,
+        usfm: book.usfm,
+        chap: chapNum,
+        verse: verseNum,
+        ref: `${book.name} ${chapNum}:${verseNum} (AA)`,
+        tokens,
+        ...chosen,
+        selected: [],
+        lastWrong: null,
+        solved: false
+      };
+    }
+
+    async function generateInfiniteChallenge() {
+      infiniteLoading = true;
+      render();
+      const idx = await loadBibleIndex();
+      if (!idx) {
+        infiniteLoading = false;
+        render();
+        return;
+      }
+
+      const filter = state.infinite.bookFilter || "ANY";
+      let challenge = null;
+
+      for (let attempt = 0; attempt < 25 && !challenge; attempt++) {
+        const abbrev = filter === "ANY"
+          ? POPULAR_BOOKS[Math.floor(Math.random() * POPULAR_BOOKS.length)]
+          : filter;
+        const book = await loadBibleBook(abbrev);
+        if (!book) break;
+        for (let vTry = 0; vTry < 15 && !challenge; vTry++) {
+          const ci = Math.floor(Math.random() * book.chapters.length);
+          const ch = book.chapters[ci];
+          if (!ch || ch.length === 0) continue;
+          const vi = Math.floor(Math.random() * ch.length);
+          challenge = buildInfiniteChallengeFromVerse(book, ci + 1, vi + 1, ch[vi]);
+        }
+      }
+
+      if (challenge) {
+        state.infinite.current = challenge;
+        saveState();
+      }
+      infiniteLoading = false;
+      render();
     }
 
     // =========================================================================
     // PROGRESS CALCULATIONS
     // =========================================================================
-
     function getModuleStats() {
-      const m1Done = Object.keys(state.m1).length;
-      const m1Right = Object.values(state.m1).filter(x => x.correct).length;
-
+      const m1Mastered = state.mastered.m1.length;
       const totalLupa = M2_LUPA_PASSAGES.reduce((acc, p) => acc + p.challenges.length, 0);
       const m2LupaDone = Object.values(state.m2Lupa).filter(x => x.solved).length;
-      const m2QuizDone = Object.keys(state.m2Quiz).length;
-      const m2QuizRight = Object.values(state.m2Quiz).filter(x => x.correct).length;
-      const m2Done = m2LupaDone + m2QuizDone;
+      const m2QuizMastered = state.mastered.m2Quiz.length;
+      const m2Done = m2LupaDone + m2QuizMastered;
       const m2Total = totalLupa + M2_QUIZ.length;
 
-      const m3Done = Object.keys(state.m3).length;
-      const m3Right = Object.values(state.m3).filter(x => x.correct).length;
+      const m3Mastered = state.mastered.m3.length;
+      const m4Total = M4_CASES.reduce((acc, c) => acc + c.questions.length, 0);
+      const m4Mastered = state.mastered.m4.length;
+      const m5Mastered = state.mastered.m5.length;
 
-      const m4Done = Object.keys(state.m4).length;
-      const m4Right = Object.values(state.m4).filter(x => x.correct).length;
-
-      const m5Done = Object.keys(state.m5).length;
-      const m5Right = Object.values(state.m5).filter(x => x.correct).length;
-
-      const totalExercises = M1_CARDS.length + m2Total + M3_ITEMS.length + M4_QUESTIONS.length + M5_CASES.length;
-      const doneExercises = m1Done + m2Done + m3Done + m4Done + m5Done;
-      const scoredTotal = m1Done + m2QuizDone + m3Done + m4Done + m5Done;
-      const scoredRight = m1Right + m2QuizRight + m3Right + m4Right + m5Right;
+      const totalExercises = M1_CARDS.length + m2Total + M3_ITEMS.length + m4Total + M5_CASES.length;
+      const doneExercises = m1Mastered + m2Done + m3Mastered + m4Mastered + m5Mastered;
 
       return {
-        m1: { done: m1Done, total: M1_CARDS.length, complete: m1Done === M1_CARDS.length },
-        m2: { done: m2Done, total: m2Total, complete: m2Done === m2Total },
-        m3: { done: m3Done, total: M3_ITEMS.length, complete: m3Done === M3_ITEMS.length },
-        m4: { done: m4Done, total: M4_QUESTIONS.length, complete: m4Done === M4_QUESTIONS.length },
-        m5: { done: m5Done, total: M5_CASES.length, complete: m5Done === M5_CASES.length },
+        m1: { done: m1Mastered, total: M1_CARDS.length, complete: m1Mastered >= 8 },
+        m2: { done: m2Done, total: m2Total, complete: m2LupaDone >= 5 && m2QuizMastered >= 5 },
+        m3: { done: m3Mastered, total: M3_ITEMS.length, complete: m3Mastered >= 6 },
+        m4: { done: m4Mastered, total: m4Total, complete: m4Mastered >= 5 },
+        m5: { done: m5Mastered, total: M5_CASES.length, complete: m5Mastered >= 5 },
         m6: { done: state.workshop.notes.length, total: state.workshop.goal, complete: state.workshop.notes.length >= 3 },
         biblia: { done: 0, total: 66, complete: false },
         totalExercises,
         doneExercises,
-        pct: Math.round((doneExercises / totalExercises) * 100),
-        accuracy: scoredTotal > 0 ? Math.round((scoredRight / scoredTotal) * 100) : null
+        pct: Math.min(100, Math.round((doneExercises / totalExercises) * 100))
       };
     }
 
@@ -788,9 +579,9 @@
       const s = getModuleStats();
       document.getElementById("global-progress-text").textContent = `${s.pct}%`;
       document.getElementById("global-progress-bar").style.width = `${s.pct}%`;
-      document.getElementById("stat-exercises").textContent = `${s.doneExercises} de ${s.totalExercises} exercícios resolvidos`;
-      document.getElementById("stat-accuracy").textContent = s.accuracy === null ? "Precisão: —" : `Precisão nos quizzes: ${s.accuracy}%`;
-      document.getElementById("stat-workshop").textContent = `Oficina: ${state.workshop.notes.length} ${state.workshop.notes.length === 1 ? "observação escrita" : "observações escritas"}`;
+      document.getElementById("stat-exercises").textContent = `${s.doneExercises} de ${s.totalExercises} exercícios do banco dominados`;
+      document.getElementById("stat-infinite").textContent = `Lupa Infinita: ${state.infinite.solvedCount || 0} resolvidos`;
+      document.getElementById("stat-workshop").textContent = `Oficina: ${state.workshop.notes.length} ${state.workshop.notes.length === 1 ? "observação" : "observações"}`;
 
       const nav = document.getElementById("module-tabs");
       nav.innerHTML = MODULES.map(m => {
@@ -822,12 +613,13 @@
     }
 
     // =========================================================================
-    // MODULE 1: A REGRA DE OURO (VER VS. EXPLICAR)
+    // MODULE 1: REGRA DE OURO (24 CARTAS -> RODADAS DE 8)
     // =========================================================================
-
     function renderModule1() {
-      const done = Object.keys(state.m1).length;
-      const right = Object.values(state.m1).filter(x => x.correct).length;
+      const roundIds = state.rounds.m1.ids;
+      const cards = roundIds.map(id => M1_CARDS.find(c => c.id === id)).filter(Boolean);
+      const roundDone = cards.filter(c => state.m1[c.id]).length;
+      const roundRight = cards.filter(c => state.m1[c.id]?.correct).length;
 
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
@@ -857,16 +649,21 @@
         </section>
 
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 1: Treine seu radar (8 frases)</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Leia o versículo e classifique cada afirmação como <strong>Observação Pura</strong> ou <strong>Interpretação</strong>.</p>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 1: Treine seu radar · Rodada #${state.rounds.m1.num}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Banco com ${M1_CARDS.length} frases · você já dominou ${state.mastered.m1.length}/${M1_CARDS.length}. Clique em “Nova Rodada” para trocar as questões!</p>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${M1_CARDS.length} feitas · ${right} acertos</span>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${roundDone}/${cards.length} · ${roundRight} acertos</span>
+              <button type="button" data-new-round="m1" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90">
+                🎲 Nova Rodada
+              </button>
+            </div>
           </div>
 
           <div class="space-y-3">
-            ${M1_CARDS.map((c, idx) => {
+            ${cards.map((c, idx) => {
               const res = state.m1[c.id];
               return `
                 <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
@@ -904,10 +701,9 @@
             }).join("")}
           </div>
 
-          <div class="flex justify-end pt-2">
-            <button type="button" data-goto="m2" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
-              Avançar para o Módulo 2: A Lupa →
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" data-new-round="m1" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">🎲 Sortear 8 novas frases</button>
+            <button type="button" data-goto="m2" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Avançar para o Módulo 2: A Lupa →</button>
           </div>
         </section>
       `;
@@ -919,7 +715,9 @@
           const id = btn.dataset.m1;
           const choice = btn.dataset.choice;
           const card = M1_CARDS.find(c => c.id === id);
-          state.m1[id] = { chosen: choice, correct: choice === card.answer };
+          const ok = choice === card.answer;
+          state.m1[id] = { chosen: choice, correct: ok };
+          if (ok) markMastered("m1", id);
           saveState();
           render();
         });
@@ -927,65 +725,110 @@
     }
 
     // =========================================================================
-    // MODULE 2: A TÉCNICA DA "LUPA" (FRASES, PALAVRAS E ORAÇÕES)
+    // MODULE 2: A LUPA (4 PASSAGENS + LUPA INFINITA DOS 66 LIVROS + QUIZ 15)
     // =========================================================================
+    function renderLupaInfiniteBox() {
+      const inf = state.infinite;
+      const cur = inf.current;
 
-    function renderModule2() {
-      const passage = M2_LUPA_PASSAGES.find(p => p.id === state.m2Passage) || M2_LUPA_PASSAGES[0];
-      const activeChallenge = passage.challenges.find(c => !state.m2Lupa[c.id]?.solved) || passage.challenges[passage.challenges.length - 1];
-      const chState = state.m2Lupa[activeChallenge.id] || { solved: false, selected: [], lastWrong: null };
-      const solvedInPassage = passage.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
+      if (!bibleIndex && !bibleIndexLoading) {
+        loadBibleIndex().then(() => { if (state.activeModule === "m2" && state.m2Passage === "infinite") render(); });
+      }
+      if (!cur && !infiniteLoading && !bibleIndexError) {
+        setTimeout(generateInfiniteChallenge, 20);
+      }
+
+      const bookSelectOptions = bibleIndex
+        ? `<option value="ANY" ${inf.bookFilter === "ANY" ? "selected" : ""}>Qualquer livro (sorteio da Bíblia)</option>` +
+          bibleIndex.map(bk => `<option value="${bk.abbrev}" ${inf.bookFilter === bk.abbrev ? "selected" : ""}>${escapeHtml(bk.name)}</option>`).join("")
+        : `<option value="ANY">Carregando lista dos 66 livros...</option>`;
 
       return `
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="space-y-1">
-            <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 2 · A TÉCNICA DA "LUPA"</span>
-            <h2 class="text-lg font-bold text-[var(--foreground)]">Desmontando o versículo peça por peça</h2>
-            <p class="text-sm text-[var(--muted-foreground)]">Como quem desmonta um relógio, faça sempre estas 5 perguntas para extrair dezenas de observações de poucos versículos:</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            ${[
-              ["1. Quem?", "Sujeito (escrito ou oculto no verbo) e pronomes de posse."],
-              ["2. Qual ação?", "Verbos: passado, presente ou futuro? Ordem (imperativo) ou afirmação?"],
-              ["3. Que palavras?", "Substantivos: singular/plural, concreto/abstrato, com ou sem artigo."],
-              ["4. Que pontes?", "Conjunções (mas, e, pois) e preposições (em, sobre, até, junto a)."],
-              ["5. Falta ou sobra?", "Palavras repetidas ou termos que só aparecem num item da lista."]
-            ].map(([t, d]) => `
-              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
-                <div class="text-xs font-bold text-[var(--primary)]">${t}</div>
-                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${d}</p>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <!-- Interactive Clickable Verse Loupe -->
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="rounded-xl border border-tint-primary tint-primary p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2A: Lupa Clicável no Versículo</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Clique diretamente nas palavras do versículo para responder a cada desafio da Lupa.</p>
+              <span class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">🎲 LUPA INFINITA · GERADOR DOS 66 LIVROS</span>
+              <p class="text-xs text-[var(--muted-foreground)]">Gera desafios novos automaticamente em versículos reais da Bíblia (Almeida AA). Resolvidos: <strong class="text-[var(--foreground)]">${inf.solvedCount || 0}</strong></p>
             </div>
-            <div class="flex items-center gap-1.5">
-              ${M2_LUPA_PASSAGES.map(p => {
-                const cnt = p.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
-                const active = p.id === passage.id;
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="inf-book-filter" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+                ${bookSelectOptions}
+              </select>
+              <button type="button" id="btn-inf-new" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                🎲 Novo Versículo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        ${infiniteLoading || !cur ? `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-6 text-center text-xs text-[var(--muted-foreground)]">
+            ${bibleIndexError ? escapeHtml(bibleIndexError) : "Sorteando um novo versículo da Bíblia e montando seu desafio..."}
+          </div>
+        ` : `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--primary)]">${escapeHtml(cur.questionNum)} · ${escapeHtml(cur.ref)}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${cur.targets.length === 1 ? "Selecione 1 palavra" : `Selecione ${cur.targets.length} palavras`}</span>
+            </div>
+            <p class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(cur.prompt)}</p>
+
+            <div class="flex flex-wrap gap-1.5 leading-loose pt-1">
+              ${cur.tokens.map((word, idx) => {
+                const isSelectedCorrect = (cur.selected || []).includes(idx);
+                const isLastWrong = cur.lastWrong === idx;
                 return `
-                  <button type="button" data-lupa-passage="${p.id}"
-                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                      active
-                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-                        : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                  <button type="button" data-inf-token="${idx}"
+                    class="word-token px-2.5 py-1 rounded-lg text-sm sm:text-base font-medium border cursor-pointer ${
+                      isSelectedCorrect
+                        ? 'tint-success border-tint-success text-[var(--success)] font-bold'
+                        : isLastWrong
+                          ? 'tint-error border-tint-error text-[var(--error)]'
+                          : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]'
                     }">
-                    ${p.ref.replace(' (ARA)', '')} (${cnt}/${p.challenges.length})
+                    ${escapeHtml(word)}
                   </button>
                 `;
               }).join("")}
             </div>
-          </div>
 
-          <!-- Challenge Selector Dots -->
+            ${cur.solved ? `
+              <div class="rounded-lg border border-tint-success tint-success p-3 text-xs sm:text-sm text-[var(--foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div><strong class="text-[var(--success)]">Acertou!</strong> ${escapeHtml(cur.success)}</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="btn-inf-open-bible" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Ver capítulo</button>
+                  <button type="button" id="btn-inf-next" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Próximo versículo →</button>
+                </div>
+              </div>
+            ` : cur.lastWrong !== null && cur.lastWrong !== undefined ? `
+              <div class="rounded-lg border border-tint-warning tint-warning p-3 text-xs text-[var(--foreground)]">
+                <strong class="text-[var(--warning)]">Quase!</strong> “${escapeHtml(cur.tokens[cur.lastWrong])}” não é o alvo. <strong>Dica:</strong> ${escapeHtml(cur.hint)}
+              </div>
+            ` : `
+              <div class="text-xs text-[var(--muted-foreground)]">Dica: se quiser trocar de livro ou de versículo a qualquer momento, clique em “🎲 Novo Versículo”.</div>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    function renderModule2() {
+      const isInf = state.m2Passage === "infinite";
+      const passage = M2_LUPA_PASSAGES.find(p => p.id === state.m2Passage) || M2_LUPA_PASSAGES[0];
+
+      let lupaBody = "";
+      if (isInf) {
+        lupaBody = renderLupaInfiniteBox();
+      } else {
+        let activeChallenge = passage.challenges.find(c => c.id === forcedLupaChallengeId);
+        if (!activeChallenge) {
+          activeChallenge = passage.challenges.find(c => !state.m2Lupa[c.id]?.solved) || passage.challenges[0];
+        }
+        const chState = state.m2Lupa[activeChallenge.id] || { solved: false, selected: [], lastWrong: null };
+        const solvedInPassage = passage.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
+        const nextUnsolved = passage.challenges.find(c => !state.m2Lupa[c.id]?.solved && c.id !== activeChallenge.id);
+
+        lupaBody = `
           <div class="flex flex-wrap items-center gap-1.5">
             ${passage.challenges.map((c, idx) => {
               const solved = !!state.m2Lupa[c.id]?.solved;
@@ -993,11 +836,11 @@
               return `
                 <button type="button" data-lupa-select="${c.id}"
                   class="px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
-                    solved
-                      ? 'tint-success border-tint-success text-[var(--success)]'
-                      : isCurrent
-                        ? 'tint-primary border-tint-primary text-[var(--primary)]'
-                        : 'border-[var(--border)] text-[var(--muted-foreground)]'
+                    isCurrent
+                      ? 'tint-primary border-tint-primary text-[var(--primary)] ring-1 ring-[var(--primary)]'
+                      : solved
+                        ? 'tint-success border-tint-success text-[var(--success)]'
+                        : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }">
                   Desafio ${idx + 1} ${solved ? '✓' : ''}
                 </button>
@@ -1005,7 +848,6 @@
             }).join("")}
           </div>
 
-          <!-- Active Challenge Box -->
           <div class="rounded-xl border border-tint-primary tint-primary p-4 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">${activeChallenge.questionNum}</span>
@@ -1014,7 +856,6 @@
             <p class="text-sm font-semibold text-[var(--foreground)]">${activeChallenge.prompt}</p>
           </div>
 
-          <!-- Clickable Words -->
           <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-3">
             <div class="text-xs font-semibold text-[var(--muted-foreground)]">${passage.ref}</div>
             <div class="flex flex-wrap gap-1.5 leading-loose">
@@ -1039,7 +880,7 @@
             ${chState.solved ? `
               <div class="rounded-lg border border-tint-success tint-success p-3 text-xs sm:text-sm text-[var(--foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div><strong class="text-[var(--success)]">Acertou!</strong> ${activeChallenge.success}</div>
-                ${solvedInPassage < passage.challenges.length ? `<span class="text-xs text-[var(--muted-foreground)] shrink-0">Clique no próximo desafio acima!</span>` : `<span class="text-xs font-bold text-[var(--success)] shrink-0">Passagem concluída! ✓</span>`}
+                ${nextUnsolved ? `<button type="button" data-lupa-select="${nextUnsolved.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">Próximo desafio →</button>` : `<span class="text-xs font-bold text-[var(--success)] shrink-0">Passagem concluída! (${solvedInPassage}/${passage.challenges.length}) ✓</span>`}
               </div>
             ` : chState.lastWrong !== null && chState.lastWrong !== undefined ? `
               <div class="rounded-lg border border-tint-warning tint-warning p-3 text-xs text-[var(--foreground)]">
@@ -1049,21 +890,86 @@
               <div class="text-xs text-[var(--muted-foreground)]">Dica: passe os olhos palavra por palavra como se usasse uma lupa de verdade.</div>
             `}
           </div>
+        `;
+      }
+
+      const quizItems = state.rounds.m2Quiz.ids.map(id => M2_QUIZ.find(q => q.id === id)).filter(Boolean);
+      const quizDone = quizItems.filter(q => state.m2Quiz[q.id]).length;
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 2 · A TÉCNICA DA "LUPA"</span>
+            <h2 class="text-lg font-bold text-[var(--foreground)]">Desmontando o versículo peça por peça</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Como quem desmonta um relógio, faça sempre estas 5 perguntas para extrair dezenas de observações de poucos versículos:</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${[
+              ["1. Quem?", "Sujeito (escrito ou oculto no verbo) e pronomes de posse."],
+              ["2. Qual ação?", "Verbos: passado, presente ou futuro? Ordem (imperativo) ou afirmação?"],
+              ["3. Que palavras?", "Substantivos: singular/plural, concreto/abstrato, com ou sem artigo."],
+              ["4. Que pontes?", "Conjunções (mas, e, pois) e preposições (em, sobre, até, junto a)."],
+              ["5. Falta ou sobra?", "Palavras repetidas ou termos que só aparecem num item da lista."]
+            ].map(([t, d]) => `
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="text-xs font-bold text-[var(--primary)]">${t}</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${d}</p>
+              </div>
+            `).join("")}
+          </div>
         </section>
 
-        <!-- Quiz 2B -->
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-2.5">
             <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2B: Quiz das 5 Perguntas da Lupa</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Uma questão prática para cada uma das 5 perguntas do Módulo 2.</p>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2A: Lupa Clicável no Versículo</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Escolha uma das 4 passagens guiadas ou ative a <strong>🎲 Lupa Infinita</strong> para gerar desafios novos nos 66 livros!</p>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${Object.keys(state.m2Quiz).length}/${M2_QUIZ.length} respondidas</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${M2_LUPA_PASSAGES.map(p => {
+                const cnt = p.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
+                const active = !isInf && p.id === passage.id;
+                return `
+                  <button type="button" data-lupa-passage="${p.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                      active
+                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                        : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+                    }">
+                    ${p.ref.replace(' (ARA)', '')} (${cnt}/${p.challenges.length})
+                  </button>
+                `;
+              }).join("")}
+              <button type="button" data-lupa-passage="infinite"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  isInf
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                    : 'border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90'
+                }">
+                🎲 Lupa Infinita (66 livros)
+              </button>
+            </div>
+          </div>
+
+          ${lupaBody}
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2B: Quiz das 5 Perguntas da Lupa · Rodada #${state.rounds.m2Quiz.num}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Banco com ${M2_QUIZ.length} questões (dominadas: ${state.mastered.m2Quiz.length}/${M2_QUIZ.length}) · opções embaralhadas a cada rodada.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${quizDone}/${quizItems.length}</span>
+              <button type="button" data-new-round="m2Quiz" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90">🎲 Nova Rodada</button>
+            </div>
           </div>
 
           <div class="space-y-3">
-            ${M2_QUIZ.map(q => {
+            ${quizItems.map(q => {
               const res = state.m2Quiz[q.id];
+              const order = getOptionOrder(q.id, q.options.length);
               return `
                 <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1073,14 +979,15 @@
                   <p class="text-xs text-[var(--muted-foreground)] italic border-l-2 border-[var(--border)] pl-3">${q.verse}</p>
                   <p class="text-sm font-medium text-[var(--foreground)]">${q.question}</p>
                   <div class="space-y-2">
-                    ${q.options.map((opt, idx) => {
+                    ${order.map(origIdx => {
+                      const opt = q.options[origIdx];
                       let cls = "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)]";
                       if (res) {
                         if (opt.correct) cls = "tint-success border-tint-success text-[var(--foreground)] font-medium";
-                        else if (res.chosenIdx === idx) cls = "tint-error border-tint-error text-[var(--foreground)]";
+                        else if (res.chosenIdx === origIdx) cls = "tint-error border-tint-error text-[var(--foreground)]";
                       }
                       return `
-                        <button type="button" data-m2q="${q.id}" data-opt="${idx}"
+                        <button type="button" data-m2q="${q.id}" data-opt="${origIdx}"
                           class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs sm:text-sm border transition ${cls}">
                           ${opt.text}
                         </button>
@@ -1093,15 +1000,13 @@
             }).join("")}
           </div>
 
-          <div class="flex items-center justify-between pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
             <button type="button" data-goto="m1" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Módulo 1</button>
             <button type="button" data-goto="m3" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Avançar para o Módulo 3: O Binóculo →</button>
           </div>
         </section>
       `;
     }
-
-    let forcedLupaChallengeId = null;
 
     function bindModule2() {
       document.querySelectorAll("button[data-lupa-passage]").forEach(btn => {
@@ -1133,7 +1038,7 @@
             curr.lastWrong = null;
             if (ch.targets.every(t => curr.selected.includes(t))) {
               curr.solved = true;
-              forcedLupaChallengeId = chId; // keep feedback visible until user advances or picks another
+              forcedLupaChallengeId = chId;
             }
           } else {
             curr.lastWrong = idx;
@@ -1144,40 +1049,77 @@
         });
       });
 
+      // Infinite Lupa events
+      const infFilter = document.getElementById("inf-book-filter");
+      if (infFilter) {
+        infFilter.addEventListener("change", () => {
+          state.infinite.bookFilter = infFilter.value;
+          saveState();
+          generateInfiniteChallenge();
+        });
+      }
+      const btnInfNew = document.getElementById("btn-inf-new");
+      if (btnInfNew) btnInfNew.addEventListener("click", generateInfiniteChallenge);
+      const btnInfNext = document.getElementById("btn-inf-next");
+      if (btnInfNext) btnInfNext.addEventListener("click", generateInfiniteChallenge);
+
+      const btnInfBible = document.getElementById("btn-inf-open-bible");
+      if (btnInfBible && state.infinite.current) {
+        btnInfBible.addEventListener("click", () => {
+          const c = state.infinite.current;
+          state.bible.testament = "ALL";
+          state.bible.abbrev = c.abbrev;
+          state.bible.chapter = c.chap;
+          state.bible.selStart = c.verse;
+          state.bible.selEnd = c.verse;
+          state.bible.subview = "read";
+          state.activeModule = "biblia";
+          saveState();
+          render();
+        });
+      }
+
+      document.querySelectorAll("button[data-inf-token]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cur = state.infinite.current;
+          if (!cur || cur.solved) return;
+          const idx = Number(btn.dataset.infToken);
+          if (cur.targets.includes(idx)) {
+            if (!cur.selected.includes(idx)) cur.selected.push(idx);
+            cur.lastWrong = null;
+            if (cur.targets.every(t => cur.selected.includes(t))) {
+              cur.solved = true;
+              state.infinite.solvedCount = (state.infinite.solvedCount || 0) + 1;
+            }
+          } else {
+            cur.lastWrong = idx;
+          }
+          saveState();
+          render();
+        });
+      });
+
       document.querySelectorAll("button[data-m2q]").forEach(btn => {
         btn.addEventListener("click", () => {
           const qId = btn.dataset.m2q;
           const optIdx = Number(btn.dataset.opt);
           const q = M2_QUIZ.find(x => x.id === qId);
-          state.m2Quiz[qId] = { chosenIdx: optIdx, correct: !!q.options[optIdx].correct };
+          const ok = !!q.options[optIdx].correct;
+          state.m2Quiz[qId] = { chosenIdx: optIdx, correct: ok };
+          if (ok) markMastered("m2Quiz", qId);
           saveState();
           render();
         });
       });
     }
 
-    // Override active challenge selection if user explicitly clicked a challenge dot
-    const origRenderModule2 = renderModule2;
-    function renderModule2Wrapped() {
-      const passage = M2_LUPA_PASSAGES.find(p => p.id === state.m2Passage) || M2_LUPA_PASSAGES[0];
-      if (forcedLupaChallengeId && !passage.challenges.some(c => c.id === forcedLupaChallengeId)) {
-        forcedLupaChallengeId = null;
-      }
-      if (!forcedLupaChallengeId) return origRenderModule2();
-      // Temporarily render with forced challenge by swapping lookup helper
-      const activeChallenge = passage.challenges.find(c => c.id === forcedLupaChallengeId);
-      const html = origRenderModule2();
-      // Easier: let's just make renderModule2 honor forcedLupaChallengeId cleanly below.
-      return html;
-    }
-
     // =========================================================================
-    // MODULE 3: O "BINÓCULO" (ÁREAS DE OBSERVAÇÃO NO TEXTO)
+    // MODULE 3: O BINÓCULO (18 PASSAGENS -> RODADAS DE 6)
     // =========================================================================
-
     function renderModule3() {
-      const done = Object.keys(state.m3).length;
-      const right = Object.values(state.m3).filter(x => x.correct).length;
+      const items = state.rounds.m3.ids.map(id => M3_ITEMS.find(x => x.id === id)).filter(Boolean);
+      const done = items.filter(x => state.m3[x.id]).length;
+      const right = items.filter(x => state.m3[x.id]?.correct).length;
 
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
@@ -1197,16 +1139,19 @@
         </section>
 
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 3: Qual lente do Binóculo está em destaque?</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Identifique o padrão principal em cada passagem e veja um modelo pronto de redação no padrão Berea.</p>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 3: Classificador de Padrões · Rodada #${state.rounds.m3.num}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Banco com ${M3_ITEMS.length} passagens (dominadas: ${state.mastered.m3.length}/${M3_ITEMS.length}). Clique em “Nova Rodada” para sortear outras 6 passagens!</p>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${M3_ITEMS.length} feitas · ${right} acertos</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${items.length} · ${right} acertos</span>
+              <button type="button" data-new-round="m3" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90">🎲 Nova Rodada</button>
+            </div>
           </div>
 
           <div class="space-y-3">
-            ${M3_ITEMS.map((item, idx) => {
+            ${items.map((item, idx) => {
               const res = state.m3[item.id];
               return `
                 <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
@@ -1227,12 +1172,8 @@
                   </div>
                   ${res ? `
                     <div class="space-y-2">
-                      <div class="text-xs p-3 rounded-lg bg-[var(--secondary)] text-[var(--foreground)]">
-                        <strong>Por quê:</strong> ${item.explanation}
-                      </div>
-                      <div class="text-xs p-3 rounded-lg border border-tint-primary tint-primary text-[var(--foreground)]">
-                        <strong class="text-[var(--primary)]">Modelo de redação (Observação Pura):</strong> ${item.sampleObs}
-                      </div>
+                      <div class="text-xs p-3 rounded-lg bg-[var(--secondary)] text-[var(--foreground)]"><strong>Por quê:</strong> ${item.explanation}</div>
+                      <div class="text-xs p-3 rounded-lg border border-tint-primary tint-primary text-[var(--foreground)]"><strong class="text-[var(--primary)]">Modelo de redação (Observação Pura):</strong> ${item.sampleObs}</div>
                     </div>
                   ` : ''}
                 </div>
@@ -1240,8 +1181,8 @@
             }).join("")}
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" data-goto="m2" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Módulo 2</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" data-new-round="m3" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">🎲 Sortear 6 novas passagens</button>
             <button type="button" data-goto="m4" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Avançar para o Módulo 4: O Mapa →</button>
           </div>
         </section>
@@ -1254,7 +1195,9 @@
           const id = btn.dataset.m3;
           const lens = btn.dataset.lens;
           const item = M3_ITEMS.find(x => x.id === id);
-          state.m3[id] = { chosen: lens, correct: lens === item.answer };
+          const ok = lens === item.answer;
+          state.m3[id] = { chosen: lens, correct: ok };
+          if (ok) markMastered("m3", id);
           saveState();
           render();
         });
@@ -1262,40 +1205,56 @@
     }
 
     // =========================================================================
-    // MODULE 4: O "MAPA" (PARÁGRAFOS E SECÇÕES — PERGUNTAS DO JORNALISTA)
+    // MODULE 4: O MAPA (3 ESTUDOS DE CASO COMPLETOS!)
     // =========================================================================
-
     function renderModule4() {
-      const done = Object.keys(state.m4).length;
-      const right = Object.values(state.m4).filter(x => x.correct).length;
+      const activeCase = M4_CASES.find(c => c.id === state.rounds.m4Case) || M4_CASES[0];
+      const done = activeCase.questions.filter(q => state.m4[q.id]).length;
+      const right = activeCase.questions.filter(q => state.m4[q.id]?.correct).length;
 
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="space-y-1">
-            <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 4 · O "MAPA" (PARÁGRAFOS E SECÇÕES)</span>
-            <h2 class="text-lg font-bold text-[var(--foreground)]">Olhe a “vizinhança” do versículo como um jornalista</h2>
-            <p class="text-sm text-[var(--muted-foreground)]">Nunca leia um versículo solto. Responda às 5 perguntas do jornalista conferindo diretamente nos parágrafos ao redor:</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 4 · O "MAPA" (PARÁGRAFOS E SECÇÕES)</span>
+              <h2 class="text-lg font-bold text-[var(--foreground)]">Olhe a “vizinhança” do versículo como um jornalista</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">Alterne entre 3 estudos de caso completos para praticar as 5 perguntas do jornalista em textos diferentes:</p>
+            </div>
+            <button type="button" data-new-round="m4" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90 shrink-0">
+              🎲 Próximo Estudo de Caso
+            </button>
           </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            ${["1. Quem fala e com quem?", "2. O que veio logo antes?", "3. O que vem logo depois?", "4. Onde estão fisicamente?", "5. Como encaixa no capítulo?"].map(q => `
-              <span class="px-3 py-1.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-medium">${q}</span>
-            `).join("")}
+
+          <div class="flex flex-wrap gap-1.5">
+            ${M4_CASES.map(cs => {
+              const csDone = cs.questions.filter(q => state.mastered.m4.includes(q.id)).length;
+              const active = cs.id === activeCase.id;
+              return `
+                <button type="button" data-m4-case="${cs.id}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    active
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                      : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  }">
+                  ${cs.title} (${csDone}/${cs.questions.length})
+                </button>
+              `;
+            }).join("")}
           </div>
         </section>
 
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Passage Panel -->
           <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 lg:sticky lg:top-4">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-bold text-[var(--primary)]">ESTUDO DE CASO</span>
-                <h3 class="text-base font-bold text-[var(--foreground)]">Lucas 19:1–10 (ARA)</h3>
+                <span class="text-xs font-bold text-[var(--primary)]">ESTUDO DE CASO (${activeCase.versionNote})</span>
+                <h3 class="text-base font-bold text-[var(--foreground)]">${activeCase.title}</h3>
               </div>
-              <span class="text-xs px-2 py-0.5 rounded-full tint-primary text-[var(--primary)] font-semibold">Alvo: v. 10</span>
+              <span class="text-xs px-2 py-0.5 rounded-full tint-primary text-[var(--primary)] font-semibold">${activeCase.targetLabel}</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Ao responder cada pergunta ao lado, os versículos que comprovam a resposta serão destacados em verde aqui.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Ao responder cada pergunta ao lado, os versículos de prova acendem em verde aqui.</p>
             <div class="space-y-1.5 text-xs sm:text-sm leading-relaxed">
-              ${M4_PASSAGE.map(p => {
+              ${activeCase.passage.map(p => {
                 const isEv = m4ActiveHighlight.includes(p.v);
                 const cls = isEv ? "verse-evidence px-2.5 py-1.5 rounded-r-lg" : p.target ? "verse-highlight px-2.5 py-1.5 rounded-r-lg font-medium" : "px-2 py-1";
                 return `<p class="${cls}"><strong class="text-[var(--primary)] mr-1">${p.v}</strong>${p.text}</p>`;
@@ -1303,19 +1262,19 @@
             </div>
           </div>
 
-          <!-- Journalist Questions -->
           <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-base font-bold text-[var(--foreground)]">Prática 4: Investigação do versículo 10</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">Use o texto de Lucas 19:1–10 ao lado para responder sem chutar.</p>
+                <h3 class="text-base font-bold text-[var(--foreground)]">Prática 4: Investigação contextual</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Confira os versículos vizinhos ao lado antes de marcar sua resposta.</p>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${M4_QUESTIONS.length} · ${right} acertos</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${activeCase.questions.length} · ${right} acertos</span>
             </div>
 
             <div class="space-y-3">
-              ${M4_QUESTIONS.map(q => {
+              ${activeCase.questions.map(q => {
                 const res = state.m4[q.id];
+                const order = getOptionOrder(q.id, q.options.length);
                 return `
                   <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -1324,14 +1283,15 @@
                     </div>
                     <p class="text-sm font-medium text-[var(--foreground)]">${q.question}</p>
                     <div class="space-y-1.5">
-                      ${q.options.map((opt, idx) => {
+                      ${order.map(origIdx => {
+                        const opt = q.options[origIdx];
                         let cls = "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)]";
                         if (res) {
                           if (opt.correct) cls = "tint-success border-tint-success text-[var(--foreground)] font-medium";
-                          else if (res.chosenIdx === idx) cls = "tint-error border-tint-error text-[var(--foreground)]";
+                          else if (res.chosenIdx === origIdx) cls = "tint-error border-tint-error text-[var(--foreground)]";
                         }
                         return `
-                          <button type="button" data-m4="${q.id}" data-opt="${idx}"
+                          <button type="button" data-m4="${q.id}" data-opt="${origIdx}"
                             class="w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm border transition ${cls}">
                             ${opt.text}
                           </button>
@@ -1349,8 +1309,8 @@
               }).join("")}
             </div>
 
-            <div class="flex items-center justify-between pt-2">
-              <button type="button" data-goto="m3" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Módulo 3</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <button type="button" data-new-round="m4" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">🎲 Trocar estudo de caso</button>
               <button type="button" data-goto="m5" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Avançar para o Módulo 5: Despir a Teologia →</button>
             </div>
           </div>
@@ -1359,12 +1319,25 @@
     }
 
     function bindModule4() {
+      const activeCase = M4_CASES.find(c => c.id === state.rounds.m4Case) || M4_CASES[0];
+
+      document.querySelectorAll("button[data-m4-case]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.rounds.m4Case = btn.dataset.m4Case;
+          m4ActiveHighlight = [];
+          saveState();
+          render();
+        });
+      });
+
       document.querySelectorAll("button[data-m4]").forEach(btn => {
         btn.addEventListener("click", () => {
           const qId = btn.dataset.m4;
           const optIdx = Number(btn.dataset.opt);
-          const q = M4_QUESTIONS.find(x => x.id === qId);
-          state.m4[qId] = { chosenIdx: optIdx, correct: !!q.options[optIdx].correct };
+          const q = activeCase.questions.find(x => x.id === qId);
+          const ok = !!q.options[optIdx].correct;
+          state.m4[qId] = { chosenIdx: optIdx, correct: ok };
+          if (ok) markMastered("m4", qId);
           m4ActiveHighlight = q.evidenceVerses;
           saveState();
           render();
@@ -1380,12 +1353,12 @@
     }
 
     // =========================================================================
-    // MODULE 5: DESPIR A TEOLOGIA (CONVERTER INTERPRETAÇÃO EM OBSERVAÇÃO PURA)
+    // MODULE 5: DESPIR A TEOLOGIA (15 CASOS -> RODADAS DE 5)
     // =========================================================================
-
     function renderModule5() {
-      const done = Object.keys(state.m5).length;
-      const right = Object.values(state.m5).filter(x => x.correct).length;
+      const items = state.rounds.m5.ids.map(id => M5_CASES.find(c => c.id === id)).filter(Boolean);
+      const done = items.filter(c => state.m5[c.id]).length;
+      const right = items.filter(c => state.m5[c.id]?.correct).length;
 
       return `
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
@@ -1407,17 +1380,21 @@
         </section>
 
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 5: Escolha a reescrita 100% limpa (5 casos)</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Cuidado: duas alternativas ainda escondem interpretação disfarçada! Só uma é observação pura.</p>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 5: Cirurgia Textual · Rodada #${state.rounds.m5.num}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Banco com ${M5_CASES.length} casos (dominados: ${state.mastered.m5.length}/${M5_CASES.length}). Opções embaralhadas a cada nova rodada!</p>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${M5_CASES.length} · ${right} acertos</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${done}/${items.length} · ${right} acertos</span>
+              <button type="button" data-new-round="m5" class="px-3 py-1.5 rounded-lg text-xs font-semibold tint-primary text-[var(--primary)] border border-tint-primary hover:opacity-90">🎲 Nova Rodada</button>
+            </div>
           </div>
 
           <div class="space-y-3">
-            ${M5_CASES.map((c, idx) => {
+            ${items.map((c, idx) => {
               const res = state.m5[c.id];
+              const order = getOptionOrder(c.id, c.options.length);
               return `
                 <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
                   <div class="flex items-center justify-between gap-2">
@@ -1429,14 +1406,15 @@
                     <strong class="text-[var(--error)]">Frase para corrigir:</strong> ${c.badPhrase}
                   </div>
                   <div class="space-y-2">
-                    ${c.options.map((opt, optIdx) => {
+                    ${order.map(origIdx => {
+                      const opt = c.options[origIdx];
                       let cls = "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)]";
                       if (res) {
                         if (opt.correct) cls = "tint-success border-tint-success text-[var(--foreground)] font-medium";
-                        else if (res.chosenIdx === optIdx) cls = "tint-error border-tint-error text-[var(--foreground)]";
+                        else if (res.chosenIdx === origIdx) cls = "tint-error border-tint-error text-[var(--foreground)]";
                       }
                       return `
-                        <button type="button" data-m5="${c.id}" data-opt="${optIdx}"
+                        <button type="button" data-m5="${c.id}" data-opt="${origIdx}"
                           class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs sm:text-sm border transition ${cls}">
                           ${opt.text}
                           ${res && !opt.correct ? `<div class="mt-1.5 text-xs text-[var(--muted-foreground)]"><strong>Por que evitar:</strong> ${opt.whyWrong}</div>` : ''}
@@ -1449,9 +1427,9 @@
             }).join("")}
           </div>
 
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" data-goto="m4" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Módulo 4</button>
-            <button type="button" data-goto="m6" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Ir para a Oficina Livre (Praticar escrevendo) →</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" data-new-round="m5" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">🎲 Sortear 5 novos casos</button>
+            <button type="button" data-goto="m6" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Ir para a Oficina Livre →</button>
           </div>
         </section>
       `;
@@ -1463,7 +1441,9 @@
           const id = btn.dataset.m5;
           const optIdx = Number(btn.dataset.opt);
           const item = M5_CASES.find(x => x.id === id);
-          state.m5[id] = { chosenIdx: optIdx, correct: !!item.options[optIdx].correct };
+          const ok = !!item.options[optIdx].correct;
+          state.m5[id] = { chosenIdx: optIdx, correct: ok };
+          if (ok) markMastered("m5", id);
           saveState();
           render();
         });
@@ -1471,9 +1451,8 @@
     }
 
     // =========================================================================
-    // MODULE 6: OFICINA LIVRE (CADERNO DE PRÁTICA + DETECTOR DA REGRA DE OURO)
+    // MODULE 6: OFICINA LIVRE
     // =========================================================================
-
     function detectTraps(text) {
       if (!text || text.trim().length < 6) return [];
       const hits = [];
@@ -1490,7 +1469,6 @@
       const activePassageKey = wp.passageId === "custom" ? ("custom:" + (wp.customRef || "").trim().toLowerCase()) : wp.passageId;
       const activeNotes = wp.notes.filter(n => (n.passageKey || n.passageId) === activePassageKey);
 
-      // Rubric 4-domain coverage counter
       const domains = ["Gramática", "Sintaxe", "Semântica", "Contexto"];
       const domainCounts = {};
       domains.forEach(d => { domainCounts[d] = activeNotes.filter(n => n.domain === d).length; });
@@ -1501,7 +1479,7 @@
             <div class="space-y-1">
               <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 6 · OFICINA LIVRE</span>
               <h2 class="text-lg font-bold text-[var(--foreground)]">Escreva suas próprias observações (com Detector da Regra de Ouro)</h2>
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Escolha um versículo, pratique os 3 níveis do Minicurso e os 4 domínios da rubrica do Berea. O detector avisa em tempo real se escapar interpretação!</p>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Escolha um versículo pronto, traga qualquer trecho da aba Bíblia Completa ou cole da ARA.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button id="btn-copy-berea" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
@@ -1510,7 +1488,6 @@
             </div>
           </div>
 
-          <!-- Passage Selector -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="md:col-span-2 space-y-1.5">
               <label for="wp-passage" class="text-xs font-semibold text-[var(--muted-foreground)]">Passagem para praticar</label>
@@ -1557,7 +1534,6 @@
             </div>
           `}
 
-          <!-- Rubric 4-Domain Coverage Bar -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             ${domains.map(d => {
               const cnt = domainCounts[d];
@@ -1570,7 +1546,6 @@
             }).join("")}
           </div>
 
-          <!-- Add Observation Form -->
           <form id="wp-form" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="space-y-1">
@@ -1598,7 +1573,6 @@
                 class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]"></textarea>
             </div>
 
-            <!-- Live Golden Rule Detector Output -->
             <div id="wp-detector" class="text-xs rounded-lg p-2.5 bg-[var(--secondary)] text-[var(--muted-foreground)]">
               Detector da Regra de Ouro ativo — digite sua observação para verificar automaticamente se há palavras de interpretação.
             </div>
@@ -1613,7 +1587,6 @@
             </div>
           </form>
 
-          <!-- Quick Prompt Ideas (Cheat Sheet) -->
           <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs">
             <summary class="font-semibold text-[var(--foreground)] cursor-pointer">Travou? Clique aqui para abrir a cola rápida das 15 perguntas do Minicurso</summary>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 text-[var(--muted-foreground)]">
@@ -1650,7 +1623,6 @@
             </div>
           </details>
 
-          <!-- Saved Notes List -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-[var(--foreground)]">Observações registradas para ${escapeHtml(activeRef)} (${activeNotes.length})</h3>
@@ -1669,7 +1641,7 @@
                       <div class="space-y-1 min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span class="text-xs font-bold text-[var(--primary)]">#${idx + 1}</span>
-                          <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">${escapeHtml(n.section.split(" ")[0] === "Observação" ? (n.section.includes("Frases") ? "Lupa" : "Mapa") : "Binóculo")}</span>
+                          <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">${escapeHtml(n.section.includes("Frases") ? "Lupa" : n.section.includes("Parágrafos") ? "Mapa" : "Binóculo")}</span>
                           <span class="text-xs px-2 py-0.5 rounded tint-primary text-[var(--primary)] font-medium">${escapeHtml(n.domain)}</span>
                           ${traps.length > 0 ? `<span class="text-xs px-2 py-0.5 rounded tint-warning text-[var(--warning)] font-semibold">Revisar possível interpretação</span>` : `<span class="text-xs px-2 py-0.5 rounded tint-success text-[var(--success)]">Verificado ✓</span>`}
                         </div>
@@ -1709,16 +1681,12 @@
       });
 
       if (customRef) {
-        customRef.addEventListener("input", () => {
-          state.workshop.customRef = customRef.value;
-          saveState();
-        });
+        customRef.addEventListener("input", () => { state.workshop.customRef = customRef.value; saveState(); });
+        customRef.addEventListener("change", () => render());
       }
       if (customText) {
-        customText.addEventListener("input", () => {
-          state.workshop.customText = customText.value;
-          saveState();
-        });
+        customText.addEventListener("input", () => { state.workshop.customText = customText.value; saveState(); });
+        customText.addEventListener("change", () => render());
       }
 
       input.addEventListener("input", () => {
@@ -1808,229 +1776,12 @@
     }
 
     // =========================================================================
-    // PATCH MODULE 2 CHALLENGE SELECTOR + MAIN RENDER
+    // MODULE 7: BÍBLIA COMPLETA (66 LIVROS AA) + LUPA LIVRE + MAPA
     // =========================================================================
-
-    function renderModule2Fixed() {
-      const passage = M2_LUPA_PASSAGES.find(p => p.id === state.m2Passage) || M2_LUPA_PASSAGES[0];
-      let activeChallenge = passage.challenges.find(c => c.id === forcedLupaChallengeId);
-      if (!activeChallenge) {
-        activeChallenge = passage.challenges.find(c => !state.m2Lupa[c.id]?.solved) || passage.challenges[0];
-      }
-      const chState = state.m2Lupa[activeChallenge.id] || { solved: false, selected: [], lastWrong: null };
-      const solvedInPassage = passage.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
-      const nextUnsolved = passage.challenges.find(c => !state.m2Lupa[c.id]?.solved && c.id !== activeChallenge.id);
-
-      return `
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="space-y-1">
-            <span class="text-xs font-semibold text-[var(--primary)]">MÓDULO 2 · A TÉCNICA DA "LUPA"</span>
-            <h2 class="text-lg font-bold text-[var(--foreground)]">Desmontando o versículo peça por peça</h2>
-            <p class="text-sm text-[var(--muted-foreground)]">Como quem desmonta um relógio, faça sempre estas 5 perguntas para extrair dezenas de observações de poucos versículos:</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            ${[
-              ["1. Quem?", "Sujeito (escrito ou oculto no verbo) e pronomes de posse."],
-              ["2. Qual ação?", "Verbos: passado, presente ou futuro? Ordem (imperativo) ou afirmação?"],
-              ["3. Que palavras?", "Substantivos: singular/plural, concreto/abstrato, com ou sem artigo."],
-              ["4. Que pontes?", "Conjunções (mas, e, pois) e preposições (em, sobre, até, junto a)."],
-              ["5. Falta ou sobra?", "Palavras repetidas ou termos que só aparecem num item da lista."]
-            ].map(([t, d]) => `
-              <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
-                <div class="text-xs font-bold text-[var(--primary)]">${t}</div>
-                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${d}</p>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2A: Lupa Clicável no Versículo</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Clique diretamente nas palavras do versículo para responder a cada desafio da Lupa.</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              ${M2_LUPA_PASSAGES.map(p => {
-                const cnt = p.challenges.filter(c => state.m2Lupa[c.id]?.solved).length;
-                const active = p.id === passage.id;
-                return `
-                  <button type="button" data-lupa-passage="${p.id}"
-                    class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                      active
-                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
-                        : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-                    }">
-                    ${p.ref.replace(' (ARA)', '')} (${cnt}/${p.challenges.length})
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${passage.challenges.map((c, idx) => {
-              const solved = !!state.m2Lupa[c.id]?.solved;
-              const isCurrent = c.id === activeChallenge.id;
-              return `
-                <button type="button" data-lupa-select="${c.id}"
-                  class="px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
-                    isCurrent
-                      ? 'tint-primary border-tint-primary text-[var(--primary)] ring-1 ring-[var(--primary)]'
-                      : solved
-                        ? 'tint-success border-tint-success text-[var(--success)]'
-                        : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-                  }">
-                  Desafio ${idx + 1} ${solved ? '✓' : ''}
-                </button>
-              `;
-            }).join("")}
-          </div>
-
-          <div class="rounded-xl border border-tint-primary tint-primary p-4 space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">${activeChallenge.questionNum}</span>
-              <span class="text-xs text-[var(--muted-foreground)]">${activeChallenge.targets.length === 1 ? 'Selecione 1 palavra' : `Selecione ${activeChallenge.targets.length} palavras`}</span>
-            </div>
-            <p class="text-sm font-semibold text-[var(--foreground)]">${activeChallenge.prompt}</p>
-          </div>
-
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 space-y-3">
-            <div class="text-xs font-semibold text-[var(--muted-foreground)]">${passage.ref}</div>
-            <div class="flex flex-wrap gap-1.5 leading-loose">
-              ${passage.tokens.map((word, idx) => {
-                const isSelectedCorrect = (chState.selected || []).includes(idx);
-                const isLastWrong = chState.lastWrong === idx;
-                return `
-                  <button type="button" data-token-idx="${idx}" data-challenge-id="${activeChallenge.id}"
-                    class="word-token px-2.5 py-1 rounded-lg text-sm sm:text-base font-medium border cursor-pointer ${
-                      isSelectedCorrect
-                        ? 'tint-success border-tint-success text-[var(--success)] font-bold'
-                        : isLastWrong
-                          ? 'tint-error border-tint-error text-[var(--error)]'
-                          : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]'
-                    }">
-                    ${word}
-                  </button>
-                `;
-              }).join("")}
-            </div>
-
-            ${chState.solved ? `
-              <div class="rounded-lg border border-tint-success tint-success p-3 text-xs sm:text-sm text-[var(--foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div><strong class="text-[var(--success)]">Acertou!</strong> ${activeChallenge.success}</div>
-                ${nextUnsolved ? `<button type="button" data-lupa-select="${nextUnsolved.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">Próximo desafio →</button>` : `<span class="text-xs font-bold text-[var(--success)] shrink-0">Passagem concluída! (${solvedInPassage}/${passage.challenges.length}) ✓</span>`}
-              </div>
-            ` : chState.lastWrong !== null && chState.lastWrong !== undefined ? `
-              <div class="rounded-lg border border-tint-warning tint-warning p-3 text-xs text-[var(--foreground)]">
-                <strong class="text-[var(--warning)]">Quase!</strong> “${passage.tokens[chState.lastWrong]}” não é o alvo deste desafio. <strong>Dica:</strong> ${activeChallenge.hint}
-              </div>
-            ` : `
-              <div class="text-xs text-[var(--muted-foreground)]">Dica: passe os olhos palavra por palavra como se usasse uma lupa de verdade.</div>
-            `}
-          </div>
-        </section>
-
-        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-bold text-[var(--foreground)]">Prática 2B: Quiz das 5 Perguntas da Lupa</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Uma questão prática para cada uma das 5 perguntas do Módulo 2.</p>
-            </div>
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--foreground)] tabular-nums">${Object.keys(state.m2Quiz).length}/${M2_QUIZ.length} respondidas</span>
-          </div>
-
-          <div class="space-y-3">
-            ${M2_QUIZ.map(q => {
-              const res = state.m2Quiz[q.id];
-              return `
-                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-[var(--primary)]">${q.tag}</span>
-                    ${res ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full ${res.correct ? 'tint-success text-[var(--success)]' : 'tint-error text-[var(--error)]'}">${res.correct ? 'Correto' : 'Revise'}</span>` : ''}
-                  </div>
-                  <p class="text-xs text-[var(--muted-foreground)] italic border-l-2 border-[var(--border)] pl-3">${q.verse}</p>
-                  <p class="text-sm font-medium text-[var(--foreground)]">${q.question}</p>
-                  <div class="space-y-2">
-                    ${q.options.map((opt, idx) => {
-                      let cls = "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-[var(--foreground)]";
-                      if (res) {
-                        if (opt.correct) cls = "tint-success border-tint-success text-[var(--foreground)] font-medium";
-                        else if (res.chosenIdx === idx) cls = "tint-error border-tint-error text-[var(--foreground)]";
-                      }
-                      return `
-                        <button type="button" data-m2q="${q.id}" data-opt="${idx}"
-                          class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs sm:text-sm border transition ${cls}">
-                          ${opt.text}
-                        </button>
-                      `;
-                    }).join("")}
-                  </div>
-                  ${res ? `<div class="text-xs p-3 rounded-lg bg-[var(--secondary)] text-[var(--foreground)]"><strong>Explicação:</strong> ${q.explanation}</div>` : ''}
-                </div>
-              `;
-            }).join("")}
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" data-goto="m1" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Módulo 1</button>
-            <button type="button" data-goto="m3" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">Avançar para o Módulo 3: O Binóculo →</button>
-          </div>
-        </section>
-      `;
-    }
-
-
-    // =========================================================================
-    // MODULE 7: BÍBLIA COMPLETA (ALMEIDA AA · 66 LIVROS) + LUPA LIVRE + MAPA
-    // =========================================================================
-
-    let bibleIndex = null;
-    let bibleIndexLoading = false;
-    let bibleIndexError = null;
-    const bibleBookCache = {};
-    let bibleBookLoading = null;
-
-    const LUPA_BRUSHES = [
-      { id: "verb", label: "Verbos", cls: "brush-verb", desc: "Ações, tempos e modos" },
-      { id: "bridge", label: "Pontes", cls: "brush-bridge", desc: "Conjunções e preposições" },
-      { id: "subj", label: "Sujeito / Pron.", cls: "brush-subj", desc: "Quem faz e posse" },
-      { id: "pattern", label: "Rep./Contraste", cls: "brush-pattern", desc: "Padrões do Binóculo" },
-      { id: "noun", label: "Substantivos", cls: "brush-noun", desc: "Termos-chave e semântica" },
-      { id: "erase", label: "Borracha", cls: "", desc: "Limpar marcação" }
-    ];
-
-    function normalizeSearch(s) {
-      return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    }
-
-    async function ensureBibleData() {
-      if (!bibleIndex && !bibleIndexLoading) {
-        bibleIndexLoading = true;
-        bibleIndexError = null;
-        try {
-          const resp = await fetch("./biblia/index.json");
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          bibleIndex = await resp.json();
-        } catch (err) {
-          bibleIndexError = "Não foi possível carregar o índice da Bíblia (" + err.message + ").";
-        } finally {
-          bibleIndexLoading = false;
-        }
-      }
-      if (bibleIndex && !bibleBookCache[state.bible.abbrev] && bibleBookLoading !== state.bible.abbrev) {
-        const ab = state.bible.abbrev;
-        bibleBookLoading = ab;
-        try {
-          const resp = await fetch(`./biblia/${ab}.json`);
-          if (!resp.ok) throw new Error("HTTP " + resp.status);
-          bibleBookCache[ab] = await resp.json();
-        } catch (err) {
-          bibleIndexError = "Não foi possível carregar o livro (" + err.message + ").";
-        } finally {
-          bibleBookLoading = null;
-        }
+    async function ensureBibleForTab() {
+      await loadBibleIndex();
+      if (bibleIndex && !bibleBookCache[state.bible.abbrev]) {
+        await loadBibleBook(state.bible.abbrev);
       }
       if (state.activeModule === "biblia") render();
     }
@@ -2043,33 +1794,26 @@
       const start = Math.max(1, Math.min(b.selStart, verses.length));
       const end = Math.max(start, Math.min(b.selEnd || start, verses.length));
       const slice = [];
-      for (let v = start; v <= end; v++) {
-        slice.push({ num: v, text: verses[v - 1] });
-      }
+      for (let v = start; v <= end; v++) slice.push({ num: v, text: verses[v - 1] });
       const refRange = start === end ? `${book.name} ${chapIdx + 1}:${start}` : `${book.name} ${chapIdx + 1}:${start}–${end}`;
-      const plainText = slice.length === 1
-        ? slice[0].text
-        : slice.map(x => `${x.num} ${x.text}`).join(" ");
+      const plainText = slice.length === 1 ? slice[0].text : slice.map(x => `${x.num} ${x.text}`).join(" ");
       const araUrl = `https://www.bible.com/pt/bible/1608/${book.usfm}.${chapIdx + 1}.ARA`;
-      return { start, end, chapNum: chapIdx + 1, verses: slice, refRange, plainText, araUrl, allChapterVerses: verses };
+      return { start, end, chapNum: chapIdx + 1, verses: slice, refRange, plainText, araUrl };
     }
 
     function renderBibleModule() {
       const b = state.bible;
-
       if (bibleIndexError) {
         return `
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
             <div class="text-sm font-bold text-[var(--error)]">Erro ao carregar a Bíblia Completa</div>
             <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(bibleIndexError)}</p>
-            <p class="text-xs text-[var(--muted-foreground)]">Nota: a Bíblia completa funciona diretamente pelo link público (GitHub Pages). Se você abriu o arquivo HTML solto sem a pasta <code>biblia/</code>, use o link online.</p>
             <button id="btn-retry-bible" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Tentar novamente</button>
           </section>
         `;
       }
-
       if (!bibleIndex || !bibleBookCache[b.abbrev]) {
-        setTimeout(ensureBibleData, 10);
+        setTimeout(ensureBibleForTab, 10);
         return `
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center space-y-2">
             <div class="text-sm font-semibold text-[var(--foreground)]">Carregando Bíblia Completa (Almeida AA)...</div>
@@ -2086,7 +1830,6 @@
       const araChapterUrl = `https://www.bible.com/pt/bible/1608/${book.usfm}.${chapNum}.ARA`;
       const sel = getSelectedBibleSummary(book);
 
-      // Search inside current book
       const qNorm = normalizeSearch(b.searchQuery.trim());
       let searchHits = [];
       if (qNorm.length >= 3) {
@@ -2102,20 +1845,15 @@
         }
       }
 
-      // Build Lupa Livre view if active
       let subviewHtml = "";
       if (b.subview === "lupa" && sel) {
         const lupaSourceText = (b.lupaUseCustom && b.lupaCustomText.trim()) ? b.lupaCustomText.trim() : sel.plainText;
         const tokens = lupaSourceText.split(/\s+/).filter(Boolean);
         const tagKey = `${b.abbrev}_${chapNum}_${sel.start}_${sel.end}_${b.lupaUseCustom ? "custom" : "aa"}`;
         const tags = b.lupaTags[tagKey] || {};
-
         const grouped = {};
         LUPA_BRUSHES.filter(br => br.id !== "erase").forEach(br => { grouped[br.id] = []; });
-        tokens.forEach((w, idx) => {
-          const bid = tags[idx];
-          if (bid && grouped[bid]) grouped[bid].push(w);
-        });
+        tokens.forEach((w, idx) => { const bid = tags[idx]; if (bid && grouped[bid]) grouped[bid].push(w); });
 
         subviewHtml = `
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
@@ -2128,38 +1866,24 @@
                 <button type="button" id="btn-lupa-toggle-custom" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
                   ${b.lupaUseCustom ? "Usar texto AA do livro" : "Colar versão ARA aqui"}
                 </button>
-                <button type="button" id="btn-lupa-clear" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-                  Limpar cores
-                </button>
+                <button type="button" id="btn-lupa-clear" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Limpar cores</button>
               </div>
             </div>
-
             ${b.lupaUseCustom ? `
               <div class="space-y-1.5">
                 <label class="text-xs font-semibold text-[var(--muted-foreground)]">Cole o texto da ARA (ou outra tradução) para desmontar na Lupa:</label>
                 <textarea id="lupa-custom-input" rows="3" placeholder="Cole aqui os versículos da ARA..." class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">${escapeHtml(b.lupaCustomText)}</textarea>
               </div>
             ` : ""}
-
-            <!-- Brush Palette -->
             <div class="space-y-1.5">
               <div class="text-xs font-semibold text-[var(--muted-foreground)]">1. Escolha uma cor (lente) e toque nas palavras abaixo:</div>
               <div class="flex flex-wrap gap-1.5">
                 ${LUPA_BRUSHES.map(br => {
                   const active = b.lupaBrush === br.id;
-                  return `
-                    <button type="button" data-brush="${br.id}"
-                      class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${br.cls} ${
-                        active ? "ring-2 ring-[var(--primary)] border-[var(--primary)]" : "border-[var(--border)] opacity-80 hover:opacity-100"
-                      }">
-                      ${br.label}
-                    </button>
-                  `;
+                  return `<button type="button" data-brush="${br.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${br.cls} ${active ? "ring-2 ring-[var(--primary)] border-[var(--primary)]" : "border-[var(--border)] opacity-80 hover:opacity-100"}">${br.label}</button>`;
                 }).join("")}
               </div>
             </div>
-
-            <!-- Interactive Word Grid -->
             <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-wrap gap-1.5 leading-loose">
               ${tokens.map((w, idx) => {
                 const bid = tags[idx];
@@ -2168,8 +1892,6 @@
                 return `<button type="button" data-lupa-free-idx="${idx}" data-lupa-key="${escapeHtml(tagKey)}" class="word-token px-2.5 py-1 rounded-lg text-sm border cursor-pointer ${cls}">${escapeHtml(w)}</button>`;
               }).join("")}
             </div>
-
-            <!-- Summary of Marked Words -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               ${LUPA_BRUSHES.filter(br => br.id !== "erase").map(br => {
                 const words = grouped[br.id];
@@ -2184,7 +1906,6 @@
                 `;
               }).join("")}
             </div>
-
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <button type="button" data-bible-subview="read" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">← Voltar ao capítulo</button>
               <button type="button" id="btn-send-workshop" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Escrever observações na Oficina Livre →</button>
@@ -2195,9 +1916,7 @@
         const ctxStart = Math.max(1, sel.start - 3);
         const ctxEnd = Math.min(verses.length, sel.end + 3);
         const ctxList = [];
-        for (let v = ctxStart; v <= ctxEnd; v++) {
-          ctxList.push({ num: v, text: verses[v - 1], selected: v >= sel.start && v <= sel.end });
-        }
+        for (let v = ctxStart; v <= ctxEnd; v++) ctxList.push({ num: v, text: verses[v - 1], selected: v >= sel.start && v <= sel.end });
         const journalistList = [
           ["q1", "Quem está falando e com quem?"],
           ["q2", "O que aconteceu logo antes dos versículos marcados?"],
@@ -2205,7 +1924,6 @@
           ["q4", "Onde estão fisicamente ou em que momento?"],
           ["q5", "Que palavra-chave liga este trecho ao resto do capítulo?"]
         ];
-
         subviewHtml = `
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
@@ -2228,7 +1946,6 @@
                 <button type="button" id="btn-send-workshop" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Levar para a Oficina Livre →</button>
               </div>
             </div>
-
             <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
               <div class="text-xs font-bold text-[var(--primary)]">CHECKLIST DO JORNALISTA (MÓDULO 4)</div>
               <p class="text-xs text-[var(--muted-foreground)]">Leia os versículos em cinza acima e abaixo do seu trecho e marque cada pergunta que você já observou:</p>
@@ -2248,7 +1965,6 @@
           </section>
         `;
       } else {
-        // Default: Chapter Reader with Tap-to-Select Verse Range
         subviewHtml = `
           ${sel ? `
             <section class="bg-[var(--card)] border border-tint-primary rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-2 z-10 shadow-sm">
@@ -2268,21 +1984,17 @@
               Toque em qualquer versículo abaixo para selecioná-lo. Toque num segundo versículo para selecionar um trecho (ex.: <strong>vv. 1–3</strong>) e enviar para a <strong>Lupa</strong>, o <strong>Mapa</strong> ou a <strong>Oficina Livre</strong>.
             </div>
           `}
-
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
               <div>
                 <h3 class="text-base sm:text-lg font-bold text-[var(--foreground)]">${escapeHtml(book.name)} ${chapNum}</h3>
                 <span class="text-xs text-[var(--muted-foreground)]">Almeida Revisada (AA) · ${verses.length} versículos</span>
               </div>
-              <div class="flex items-center gap-2">
-                <a href="${escapeHtml(araChapterUrl)}" target="_blank" rel="noopener"
-                  class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">
-                  Conferir na ARA ↗
-                </a>
-              </div>
+              <a href="${escapeHtml(araChapterUrl)}" target="_blank" rel="noopener"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-tint-primary tint-primary text-[var(--primary)] hover:opacity-90">
+                Conferir na ARA ↗
+              </a>
             </div>
-
             <div class="space-y-1">
               ${verses.map((vText, idx) => {
                 const vNum = idx + 1;
@@ -2290,33 +2002,23 @@
                 return `
                   <button type="button" data-verse-num="${vNum}"
                     class="w-full text-left px-3 py-2 rounded-lg text-sm leading-relaxed transition cursor-pointer ${
-                      isSelected
-                        ? "verse-highlight text-[var(--foreground)] font-medium"
-                        : "hover:bg-[var(--secondary)] text-[var(--foreground)]"
+                      isSelected ? "verse-highlight text-[var(--foreground)] font-medium" : "hover:bg-[var(--secondary)] text-[var(--foreground)]"
                     }">
                     <span class="text-xs font-bold text-[var(--primary)] mr-2 tabular-nums">${vNum}</span>${escapeHtml(vText)}
                   </button>
                 `;
               }).join("")}
             </div>
-
             <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
-              <button type="button" id="btn-prev-chap" ${chapNum <= 1 ? "disabled" : ""}
-                class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">
-                ← Capítulo anterior
-              </button>
+              <button type="button" id="btn-prev-chap" ${chapNum <= 1 ? "disabled" : ""} class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">← Capítulo anterior</button>
               <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Cap. ${chapNum} de ${chapCount}</span>
-              <button type="button" id="btn-next-chap" ${chapNum >= chapCount ? "disabled" : ""}
-                class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">
-                Próximo capítulo →
-              </button>
+              <button type="button" id="btn-next-chap" ${chapNum >= chapCount ? "disabled" : ""} class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40">Próximo capítulo →</button>
             </div>
           </section>
         `;
       }
 
       return `
-        <!-- Bible Navigator Bar -->
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
@@ -2327,16 +2029,11 @@
               ${[["ALL", "Todos (66)"], ["AT", "Antigo (39)"], ["NT", "Novo (27)"]].map(([code, lbl]) => `
                 <button type="button" data-testament="${code}"
                   class="px-2.5 py-1.5 rounded-lg font-semibold border transition ${
-                    b.testament === code
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
-                      : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                  }">
-                  ${lbl}
-                </button>
+                    b.testament === code ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  }">${lbl}</button>
               `).join("")}
             </div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-5">
               <label for="bible-book-sel" class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1">Livro</label>
@@ -2356,7 +2053,6 @@
                 class="w-full px-3 py-2 rounded-lg text-sm border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
             </div>
           </div>
-
           ${qNorm.length >= 3 ? `
             <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2 max-h-60 overflow-y-auto">
               <div class="text-xs font-semibold text-[var(--muted-foreground)]">${searchHits.length === 0 ? "Nenhum versículo encontrado neste livro." : `${searchHits.length}${searchHits.length === 25 ? "+" : ""} ocorrências em ${escapeHtml(book.name)}:`}</div>
@@ -2369,22 +2065,14 @@
             </div>
           ` : ""}
         </section>
-
         ${subviewHtml}
       `;
     }
 
     function bindBibleModule() {
       const retryBtn = document.getElementById("btn-retry-bible");
-      if (retryBtn) {
-        retryBtn.addEventListener("click", () => {
-          bibleIndexError = null;
-          ensureBibleData();
-        });
-        return;
-      }
+      if (retryBtn) { retryBtn.addEventListener("click", () => { bibleIndexError = null; ensureBibleForTab(); }); return; }
       if (!bibleIndex || !bibleBookCache[state.bible.abbrev]) return;
-
       const book = bibleBookCache[state.bible.abbrev];
 
       document.querySelectorAll("button[data-testament]").forEach(btn => {
@@ -2392,65 +2080,31 @@
           state.bible.testament = btn.dataset.testament;
           const matching = bibleIndex.filter(x => state.bible.testament === "ALL" || x.testament === state.bible.testament);
           if (!matching.some(x => x.abbrev === state.bible.abbrev) && matching.length > 0) {
-            state.bible.abbrev = matching[0].abbrev;
-            state.bible.chapter = 1;
-            state.bible.selStart = 1;
-            state.bible.selEnd = 1;
-            state.bible.subview = "read";
+            state.bible.abbrev = matching[0].abbrev; state.bible.chapter = 1; state.bible.selStart = 1; state.bible.selEnd = 1; state.bible.subview = "read";
           }
-          saveState();
-          render();
+          saveState(); render();
         });
       });
 
       const bookSel = document.getElementById("bible-book-sel");
-      if (bookSel) {
-        bookSel.addEventListener("change", () => {
-          state.bible.abbrev = bookSel.value;
-          state.bible.chapter = 1;
-          state.bible.selStart = 1;
-          state.bible.selEnd = 1;
-          state.bible.subview = "read";
-          state.bible.searchQuery = "";
-          saveState();
-          render();
-        });
-      }
+      if (bookSel) bookSel.addEventListener("change", () => { state.bible.abbrev = bookSel.value; state.bible.chapter = 1; state.bible.selStart = 1; state.bible.selEnd = 1; state.bible.subview = "read"; state.bible.searchQuery = ""; saveState(); render(); });
 
       const chapSel = document.getElementById("bible-chap-sel");
-      if (chapSel) {
-        chapSel.addEventListener("change", () => {
-          state.bible.chapter = Number(chapSel.value);
-          state.bible.selStart = null;
-          state.bible.selEnd = null;
-          state.bible.subview = "read";
-          saveState();
-          render();
-        });
-      }
+      if (chapSel) chapSel.addEventListener("change", () => { state.bible.chapter = Number(chapSel.value); state.bible.selStart = null; state.bible.selEnd = null; state.bible.subview = "read"; saveState(); render(); });
 
       const searchIn = document.getElementById("bible-search-input");
-      if (searchIn) {
-        searchIn.addEventListener("input", () => {
-          const pos = searchIn.selectionStart;
-          state.bible.searchQuery = searchIn.value;
-          saveState();
-          render();
-          const refreshed = document.getElementById("bible-search-input");
-          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
-        });
-      }
+      if (searchIn) searchIn.addEventListener("input", () => {
+        const pos = searchIn.selectionStart;
+        state.bible.searchQuery = searchIn.value; saveState(); render();
+        const refreshed = document.getElementById("bible-search-input");
+        if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
+      });
 
       document.querySelectorAll("button[data-jump-chap]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.bible.chapter = Number(btn.dataset.jumpChap);
           const v = Number(btn.dataset.jumpVerse);
-          state.bible.selStart = v;
-          state.bible.selEnd = v;
-          state.bible.subview = "read";
-          state.bible.searchQuery = "";
-          saveState();
-          render();
+          state.bible.selStart = v; state.bible.selEnd = v; state.bible.subview = "read"; state.bible.searchQuery = ""; saveState(); render();
         });
       });
 
@@ -2458,190 +2112,102 @@
         btn.addEventListener("click", () => {
           const v = Number(btn.dataset.verseNum);
           const b = state.bible;
-          if (!b.selStart || (b.selStart && b.selEnd && b.selStart !== b.selEnd)) {
-            b.selStart = v;
-            b.selEnd = v;
-          } else if (b.selStart === v) {
-            b.selStart = null;
-            b.selEnd = null;
-          } else {
-            b.selStart = Math.min(b.selStart, v);
-            b.selEnd = Math.max(b.selEnd, v);
-          }
-          saveState();
-          render();
+          if (!b.selStart || (b.selStart && b.selEnd && b.selStart !== b.selEnd)) { b.selStart = v; b.selEnd = v; }
+          else if (b.selStart === v) { b.selStart = null; b.selEnd = null; }
+          else { b.selStart = Math.min(b.selStart, v); b.selEnd = Math.max(b.selEnd, v); }
+          saveState(); render();
         });
       });
 
       const clearBtn = document.getElementById("btn-clear-sel");
-      if (clearBtn) {
-        clearBtn.addEventListener("click", () => {
-          state.bible.selStart = null;
-          state.bible.selEnd = null;
-          saveState();
-          render();
-        });
-      }
+      if (clearBtn) clearBtn.addEventListener("click", () => { state.bible.selStart = null; state.bible.selEnd = null; saveState(); render(); });
 
       const prevBtn = document.getElementById("btn-prev-chap");
-      if (prevBtn) {
-        prevBtn.addEventListener("click", () => {
-          if (state.bible.chapter > 1) {
-            state.bible.chapter--;
-            state.bible.selStart = null;
-            state.bible.selEnd = null;
-            saveState();
-            render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        });
-      }
+      if (prevBtn) prevBtn.addEventListener("click", () => { if (state.bible.chapter > 1) { state.bible.chapter--; state.bible.selStart = null; state.bible.selEnd = null; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
       const nextBtn = document.getElementById("btn-next-chap");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (state.bible.chapter < book.chapters.length) {
-            state.bible.chapter++;
-            state.bible.selStart = null;
-            state.bible.selEnd = null;
-            saveState();
-            render();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }
-        });
-      }
+      if (nextBtn) nextBtn.addEventListener("click", () => { if (state.bible.chapter < book.chapters.length) { state.bible.chapter++; state.bible.selStart = null; state.bible.selEnd = null; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
       document.querySelectorAll("button[data-bible-subview]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.bible.subview = btn.dataset.bibleSubview;
-          saveState();
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        btn.addEventListener("click", () => { state.bible.subview = btn.dataset.bibleSubview; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
       });
 
-      // Lupa Livre events
       document.querySelectorAll("button[data-brush]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.bible.lupaBrush = btn.dataset.brush;
-          saveState();
-          render();
-        });
+        btn.addEventListener("click", () => { state.bible.lupaBrush = btn.dataset.brush; saveState(); render(); });
       });
 
       document.querySelectorAll("button[data-lupa-free-idx]").forEach(btn => {
         btn.addEventListener("click", () => {
-          const idx = btn.dataset.lupaFreeIdx;
-          const key = btn.dataset.lupaKey;
+          const idx = btn.dataset.lupaFreeIdx; const key = btn.dataset.lupaKey;
           if (!state.bible.lupaTags[key]) state.bible.lupaTags[key] = {};
-          if (state.bible.lupaBrush === "erase" || state.bible.lupaTags[key][idx] === state.bible.lupaBrush) {
-            delete state.bible.lupaTags[key][idx];
-          } else {
-            state.bible.lupaTags[key][idx] = state.bible.lupaBrush;
-          }
-          saveState();
-          render();
+          if (state.bible.lupaBrush === "erase" || state.bible.lupaTags[key][idx] === state.bible.lupaBrush) delete state.bible.lupaTags[key][idx];
+          else state.bible.lupaTags[key][idx] = state.bible.lupaBrush;
+          saveState(); render();
         });
       });
 
       const toggleCustomLupa = document.getElementById("btn-lupa-toggle-custom");
-      if (toggleCustomLupa) {
-        toggleCustomLupa.addEventListener("click", () => {
-          state.bible.lupaUseCustom = !state.bible.lupaUseCustom;
-          saveState();
-          render();
-        });
-      }
+      if (toggleCustomLupa) toggleCustomLupa.addEventListener("click", () => { state.bible.lupaUseCustom = !state.bible.lupaUseCustom; saveState(); render(); });
 
       const lupaCustomInput = document.getElementById("lupa-custom-input");
       if (lupaCustomInput) {
-        lupaCustomInput.addEventListener("input", () => {
-          state.bible.lupaCustomText = lupaCustomInput.value;
-          saveState();
-        });
+        lupaCustomInput.addEventListener("input", () => { state.bible.lupaCustomText = lupaCustomInput.value; saveState(); });
         lupaCustomInput.addEventListener("change", () => render());
       }
 
       const lupaClearBtn = document.getElementById("btn-lupa-clear");
-      if (lupaClearBtn) {
-        lupaClearBtn.addEventListener("click", () => {
-          const sel = getSelectedBibleSummary(book);
-          if (sel) {
-            const key = `${state.bible.abbrev}_${sel.chapNum}_${sel.start}_${sel.end}_${state.bible.lupaUseCustom ? "custom" : "aa"}`;
-            delete state.bible.lupaTags[key];
-            saveState();
-            render();
-          }
-        });
-      }
-
-      // Map checkboxes
-      document.querySelectorAll("input[data-map-check]").forEach(cb => {
-        cb.addEventListener("change", () => {
-          state.bible.mapChecks[cb.dataset.mapCheck] = cb.checked;
-          saveState();
-          render();
-        });
+      if (lupaClearBtn) lupaClearBtn.addEventListener("click", () => {
+        const sel = getSelectedBibleSummary(book);
+        if (sel) {
+          const key = `${state.bible.abbrev}_${sel.chapNum}_${sel.start}_${sel.end}_${state.bible.lupaUseCustom ? "custom" : "aa"}`;
+          delete state.bible.lupaTags[key]; saveState(); render();
+        }
       });
 
-      // Send selected passage straight to Oficina Livre (Module 6)
+      document.querySelectorAll("input[data-map-check]").forEach(cb => {
+        cb.addEventListener("change", () => { state.bible.mapChecks[cb.dataset.mapCheck] = cb.checked; saveState(); render(); });
+      });
+
       const sendBtn = document.getElementById("btn-send-workshop");
-      if (sendBtn) {
-        sendBtn.addEventListener("click", () => {
-          const sel = getSelectedBibleSummary(book);
-          if (!sel) return;
-          const useCustom = state.bible.subview === "lupa" && state.bible.lupaUseCustom && state.bible.lupaCustomText.trim();
-          state.workshop.passageId = "custom";
-          state.workshop.customRef = sel.refRange + (useCustom ? " (ARA)" : " (AA)");
-          state.workshop.customText = useCustom ? state.bible.lupaCustomText.trim() : sel.plainText;
-          state.workshop.customAraUrl = sel.araUrl;
-          state.activeModule = "m6";
-          saveState();
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
+      if (sendBtn) sendBtn.addEventListener("click", () => {
+        const sel = getSelectedBibleSummary(book);
+        if (!sel) return;
+        const useCustom = state.bible.subview === "lupa" && state.bible.lupaUseCustom && state.bible.lupaCustomText.trim();
+        state.workshop.passageId = "custom";
+        state.workshop.customRef = sel.refRange + (useCustom ? " (ARA)" : " (AA)");
+        state.workshop.customText = useCustom ? state.bible.lupaCustomText.trim() : sel.plainText;
+        state.workshop.customAraUrl = sel.araUrl;
+        state.activeModule = "m6";
+        saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
 
+    // =========================================================================
+    // MAIN RENDER & GLOBAL BINDINGS
+    // =========================================================================
     function render() {
       updateHeader();
       const container = document.getElementById("module-container");
       switch (state.activeModule) {
-        case "m1":
-          container.innerHTML = renderModule1();
-          bindModule1();
-          break;
-        case "m2":
-          container.innerHTML = renderModule2Fixed();
-          bindModule2();
-          break;
-        case "m3":
-          container.innerHTML = renderModule3();
-          bindModule3();
-          break;
-        case "m4":
-          container.innerHTML = renderModule4();
-          bindModule4();
-          break;
-        case "m5":
-          container.innerHTML = renderModule5();
-          bindModule5();
-          break;
-        case "m6":
-          container.innerHTML = renderModule6();
-          bindModule6();
-          break;
-        case "biblia":
-          container.innerHTML = renderBibleModule();
-          bindBibleModule();
-          break;
+        case "m1": container.innerHTML = renderModule1(); bindModule1(); break;
+        case "m2": container.innerHTML = renderModule2(); bindModule2(); break;
+        case "m3": container.innerHTML = renderModule3(); bindModule3(); break;
+        case "m4": container.innerHTML = renderModule4(); bindModule4(); break;
+        case "m5": container.innerHTML = renderModule5(); bindModule5(); break;
+        case "m6": container.innerHTML = renderModule6(); bindModule6(); break;
+        case "biblia": container.innerHTML = renderBibleModule(); bindBibleModule(); break;
       }
 
       container.querySelectorAll("button[data-goto]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeModule = btn.dataset.goto;
-          saveState();
-          render();
+          saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      container.querySelectorAll("button[data-new-round]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          startNewRound(btn.dataset.newRound);
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
